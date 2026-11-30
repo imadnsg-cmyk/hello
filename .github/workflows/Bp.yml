@@ -1,0 +1,28 @@
+name: Build Service Management PDF
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install WeasyPrint & Arabic Fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-pip libpango-1.0-0 libpangoft2-1.0-0 fonts-noto-core fonts-noto-ui-core
+          pip install weasyprint
+
+      - name: Generate PDF
+        run: python3 generate_pdf.py
+
+      - name: Upload PDF Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Service_Management_Summary
+          path: Service_Management_Summary.pdf
