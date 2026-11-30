@@ -5,16 +5,23 @@ html_content = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
 
   @page {
     size: A4;
-    margin: 12mm 12mm 14mm 12mm;
-    @bottom-center {
-      content: "صفحة " counter(page) " من " counter(pages);
-      font-family: 'Cairo', sans-serif;
-      font-size: 9pt;
+    margin: 12mm 13mm 14mm 13mm;
+    @bottom-left {
+      content: "مقرر إدارة الجودة والبيئة";
+      font-family: 'Tajawal', sans-serif;
+      font-size: 8.5pt;
       color: #64748b;
+    }
+    @bottom-right {
+      content: "الصفحة " counter(page) " من " counter(pages);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #0d9488;
     }
   }
 
@@ -25,130 +32,225 @@ html_content = """<!DOCTYPE html>
   }
 
   body {
-    font-family: 'Cairo', sans-serif;
-    font-size: 9.2pt;
-    line-height: 1.45;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.5;
     color: #1e293b;
     background-color: #ffffff;
   }
 
-  /* ترويسة الملخص الرئيسية */
-  .main-header {
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  /* ترويسة الغلاف المصغرة */
+  .banner {
+    background: linear-gradient(120deg, #064e3b 0%, #0f766e 60%, #14b8a6 100%);
     color: #ffffff;
-    padding: 14px 18px;
-    border-radius: 8px;
-    margin-bottom: 12px;
-    text-align: center;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    border-bottom: 4px solid #f59e0b;
+    position: relative;
   }
-  .main-header h1 {
-    font-size: 16pt;
-    font-weight: 800;
-    margin-bottom: 3px;
+  .banner h1 {
+    font-size: 18pt;
+    font-weight: 900;
+    margin-bottom: 4px;
+    letter-spacing: -0.3px;
   }
-  .main-header p {
-    font-size: 9.5pt;
-    color: #cbd5e1;
-  }
-
-  /* عناوين الأقسام الرئيسية */
-  .part-title {
-    background-color: #eff6ff;
-    border-right: 5px solid #2563eb;
-    color: #1e3a8a;
-    padding: 6px 12px;
-    font-size: 12pt;
-    font-weight: 800;
-    margin: 12px 0 8px 0;
-    border-radius: 4px;
-    page-break-after: avoid;
-  }
-
-  .part-title.green {
-    background-color: #f0fdf4;
-    border-right-color: #16a34a;
-    color: #14532d;
-  }
-
-  .part-title.purple {
-    background-color: #faf5ff;
-    border-right-color: #7e22ce;
-    color: #581c87;
-  }
-
-  /* البطاقات الدراسية */
-  .card {
-    border: 1px solid #e2e8f0;
-    border-radius: 6px;
-    padding: 8px 11px;
-    margin-bottom: 8px;
-    background-color: #ffffff;
-    page-break-inside: avoid;
-  }
-
-  .card-title {
+  .banner .subtitle {
     font-size: 10pt;
-    font-weight: 700;
-    color: #0f172a;
-    border-bottom: 1px dashed #cbd5e1;
-    padding-bottom: 3px;
-    margin-bottom: 5px;
-    display: flex;
-    justify-content: space-between;
+    color: #ccfbf1;
+    font-weight: 500;
   }
-
-  .badge {
-    background-color: #dbeafe;
-    color: #1e40af;
-    font-size: 8pt;
-    padding: 1px 7px;
-    border-radius: 10px;
-    font-weight: 700;
-  }
-  .badge.green { background-color: #dcfce7; color: #166534; }
-  .badge.purple { background-color: #f3e8ff; color: #6b21a8; }
-
-  /* نظام الشبكة لترتيب البطاقات بجانب بعضها وتوفير المساحة */
-  .grid-2 {
+  .banner .tags {
+    margin-top: 8px;
     display: flex;
     gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    background-color: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 8.2pt;
+    font-weight: 700;
+    color: #fef3c7;
+  }
+
+  /* عناوين الفصول */
+  .chapter-header {
+    display: flex;
+    align-items: center;
+    background-color: #f0fdfa;
+    border: 1.5px solid #99f6e4;
+    border-right: 6px solid #0d9488;
+    padding: 7px 14px;
+    border-radius: 8px;
+    margin: 14px 0 10px 0;
+    page-break-after: avoid;
+  }
+  .chapter-header.amber {
+    background-color: #fffbeb;
+    border-color: #fde68a;
+    border-right-color: #d97706;
+  }
+  .chapter-header h2 {
+    font-size: 13pt;
+    font-weight: 800;
+    color: #115e59;
+  }
+  .chapter-header.amber h2 {
+    color: #92400e;
+  }
+
+  /* عناوين الأقسام الفرعية */
+  .sec-title {
+    font-size: 10.8pt;
+    font-weight: 800;
+    color: #0f766e;
+    margin: 10px 0 6px 0;
+    padding-bottom: 3px;
+    border-bottom: 2px solid #ccfbf1;
+    page-break-after: avoid;
+  }
+  .sec-title.amber {
+    color: #b45309;
+    border-bottom-color: #fef3c7;
+  }
+
+  /* الصناديق والبطاقات */
+  .box {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 9px 12px;
+    margin-bottom: 9px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    page-break-inside: avoid;
+  }
+
+  .def-box {
+    background-color: #f8fafc;
+    border-right: 4px solid #14b8a6;
+    border-radius: 6px;
+    padding: 8px 12px;
     margin-bottom: 8px;
     page-break-inside: avoid;
   }
-  .grid-2 > .card {
-    flex: 1;
-    margin-bottom: 0;
-  }
-
-  ul, ol {
-    padding-right: 16px;
-  }
-  li {
+  .def-title {
+    font-weight: 800;
+    color: #0f766e;
+    font-size: 10pt;
     margin-bottom: 2px;
   }
-  strong {
-    color: #0f172a;
+  .en-term {
+    font-family: sans-serif;
+    font-size: 8.5pt;
+    background-color: #ccfbf1;
+    color: #115e59;
+    padding: 1px 6px;
+    border-radius: 4px;
     font-weight: 700;
+    margin-right: 4px;
+  }
+
+  /* تنبيهات ومفاتيح الحفظ */
+  .exam-tip {
+    background-color: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-right: 4px solid #f59e0b;
+    border-radius: 6px;
+    padding: 7px 11px;
+    margin: 7px 0 9px 0;
+    font-size: 9pt;
+    color: #78350f;
+    page-break-inside: avoid;
+  }
+  .exam-tip strong {
+    color: #92400e;
+  }
+
+  /* التخطيط الشبكي */
+  .row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 9px;
+    page-break-inside: avoid;
+  }
+  .col {
+    flex: 1;
+  }
+
+  /* خطوات التطور الأفقية */
+  .steps-flow {
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+    margin: 8px 0;
+    page-break-inside: avoid;
+  }
+  .step-item {
+    flex: 1;
+    background: #f0fdfa;
+    border: 1px solid #5eead4;
+    border-radius: 6px;
+    padding: 6px;
+    text-align: center;
+  }
+  .step-item.highlight {
+    background: #fef3c7;
+    border-color: #f59e0b;
+  }
+  .step-num {
+    display: inline-block;
+    background: #0d9488;
+    color: white;
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
+    border-radius: 50%;
+    font-size: 8pt;
+    font-weight: 800;
+    margin-bottom: 2px;
+  }
+  .step-item.highlight .step-num {
+    background: #d97706;
+  }
+  .step-name {
+    font-weight: 800;
+    font-size: 8.8pt;
+    color: #115e59;
+    display: block;
+  }
+  .step-desc {
+    font-size: 7.8pt;
+    color: #475569;
+    line-height: 1.3;
+    margin-top: 2px;
+    display: block;
   }
 
   /* الجداول */
   table {
     width: 100%;
     border-collapse: collapse;
-    margin-bottom: 8px;
-    font-size: 8.8pt;
+    margin-bottom: 10px;
+    font-size: 9pt;
     page-break-inside: avoid;
   }
   th {
-    background-color: #1e293b;
+    background-color: #0f766e;
     color: #ffffff;
     font-weight: 700;
-    padding: 5px 8px;
+    padding: 6px 9px;
     text-align: right;
-    border: 1px solid #1e293b;
+    border: 1px solid #0f766e;
+  }
+  th.amber-th {
+    background-color: #b45309;
+    border-color: #b45309;
   }
   td {
-    padding: 5px 8px;
+    padding: 5px 9px;
     border: 1px solid #cbd5e1;
     vertical-align: top;
   }
@@ -156,27 +258,100 @@ html_content = """<!DOCTYPE html>
     background-color: #f8fafc;
   }
 
-  /* صندوق التنبيه وخريطة الحفظ */
-  .highlight-box {
-    background-color: #fefce8;
-    border: 1px solid #fef08a;
-    border-right: 4px solid #eab308;
+  /* بطاقات العلماء */
+  .pioneer-card {
+    border: 1.5px solid #cbd5e1;
+    border-top: 4px solid #0d9488;
+    border-radius: 8px;
+    padding: 10px 13px;
+    margin-bottom: 11px;
+    background-color: #ffffff;
+    page-break-inside: avoid;
+  }
+  .pioneer-card.gold {
+    border-top-color: #d97706;
+  }
+  .pioneer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 5px;
+    margin-bottom: 7px;
+  }
+  .pioneer-name {
+    font-size: 11pt;
+    font-weight: 900;
+    color: #064e3b;
+  }
+  .pioneer-card.gold .pioneer-name {
+    color: #78350f;
+  }
+  .pioneer-badge {
+    background-color: #e6fffa;
+    color: #0f766e;
+    border: 1px solid #99f6e4;
+    padding: 2px 9px;
+    border-radius: 12px;
+    font-size: 8.2pt;
+    font-weight: 800;
+  }
+  .pioneer-card.gold .pioneer-badge {
+    background-color: #fef3c7;
+    color: #92400e;
+    border-color: #fcd34d;
+  }
+
+  ul, ol {
+    padding-right: 17px;
+  }
+  li {
+    margin-bottom: 2.5px;
+  }
+  .two-col-list {
+    columns: 2;
+    column-gap: 18px;
+  }
+
+  .quote-box {
+    background-color: #f0fdfa;
+    border-right: 3px solid #0d9488;
+    padding: 5px 10px;
+    font-style: italic;
+    font-weight: 700;
+    color: #115e59;
+    margin: 5px 0 7px 0;
+    border-radius: 4px;
+  }
+
+  /* قسم الاختبار */
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .q-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
     padding: 7px 10px;
-    border-radius: 5px;
-    margin-bottom: 8px;
     font-size: 8.8pt;
     page-break-inside: avoid;
   }
-
-  .flow-box {
-    background-color: #f1f5f9;
-    padding: 6px 10px;
-    border-radius: 5px;
+  .q-title {
+    font-weight: 800;
+    color: #0f766e;
+    margin-bottom: 3px;
+  }
+  .ans-key {
+    background-color: #064e3b;
+    color: #ecfdf5;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 8.5pt;
     text-align: center;
-    font-weight: 700;
-    color: #334155;
-    margin: 5px 0;
-    border: 1px solid #cbd5e1;
+    margin-bottom: 10px;
   }
 
   .page-break {
@@ -186,475 +361,565 @@ html_content = """<!DOCTYPE html>
 </head>
 <body>
 
-  <div class="main-header">
-    <h1>الملخص الشامل: إدارة المؤسسات الخدمية</h1>
-    <p>مقسم ومنظم بصرياً للمراجعة السريعة والحفظ المتقن (أساسيات الإدارة • الجامعات • المصارف والمشافي)</p>
+  <!-- الترويسة -->
+  <div class="banner">
+    <h1>الملخص الذكي: مقرر إدارة الجودة والبيئة</h1>
+    <div class="subtitle">دليل دراسي شامل ومنظم للفهم، الحفظ السريع، وحل أسئلة الامتحان (الفصل الأول والثاني)</div>
+    <div class="tags">
+      <span class="tag">📌 تعاريف ومصطلحات</span>
+      <span class="tag">📊 جداول ومقارنات</span>
+      <span class="tag">🧠 رواد الجودة الشاملة</span>
+      <span class="tag">📝 بنك أسئلة متوقعة</span>
+    </div>
   </div>
 
-  <!-- ================= القسم الأول ================= -->
-  <div class="part-title">القسم الأول: مدخل إلى إدارة المؤسسات الخدمية (ص 1 – 20)</div>
+  <!-- ==================== الفصل الأول ==================== -->
+  <div class="chapter-header">
+    <h2>الفصل الأول: طبيعة عمل إدارة الجودة في المنظمة</h2>
+  </div>
 
-  <div class="grid-2">
-    <div class="card">
-      <div class="card-title">1. مقدمة وأهمية المؤسسات الخدمية</div>
+  <div class="sec-title">1. تعريف الجودة (Definition of Quality)</div>
+  <div class="row">
+    <div class="col def-box">
+      <div class="def-title">أولاً: الملاءمة للاستخدام <span class="en-term">Fitness for Use</span></div>
+      <p>أن تكون السلعة أو الخدمة مناسبة للاستخدام الذي يريده الزبون، والزبون هو الذي يحدد هذا الاستخدام من خلال احتياجاته.</p>
+    </div>
+    <div class="col def-box">
+      <div class="def-title">ثانياً: الملاءمة للغرض <span class="en-term">Fitness for Purpose</span></div>
+      <p>أن تكون السلعة أو الخدمة مناسبة للغرض الذي صُممت من أجله، وأن تلبي مواصفاتها احتياجات الزبائن فعلياً وتحقق أداءً متفوقاً.</p>
+    </div>
+  </div>
+  <div class="exam-tip">
+    <strong>💡 الفكرة الأساسية للامتحان:</strong> الجودة ليست فقط أن يكون المنتج جيداً من الناحية الفنية، بل أن يحقق ما يحتاجه الزبون فعلياً.
+  </div>
+
+  <div class="sec-title">2. تطور مفهوم إدارة الجودة (4 مراحل أساسية + مرحلة خامسة)</div>
+  <div class="steps-flow">
+    <div class="step-item">
+      <span class="step-num">1</span>
+      <span class="step-name">المعاينة (Inspection)</span>
+      <span class="step-desc">الفحص والقياس والاختبار ومقارنة النتائج بالمواصفات لاكتشاف المعيبة.</span>
+    </div>
+    <div class="step-item">
+      <span class="step-num">2</span>
+      <span class="step-name">رقابة الجودة (QC)</span>
+      <span class="step-desc">الأنشطة والطرق التشغيلية المستخدمة لمراقبة العمليات وضبطها.</span>
+    </div>
+    <div class="step-item">
+      <span class="step-num">3</span>
+      <span class="step-name">توكيد الجودة (QA)</span>
+      <span class="step-desc">الأعمال والأنشطة المخططة لإعطاء الثقة بتلبية متطلبات الجودة.</span>
+    </div>
+    <div class="step-item">
+      <span class="step-num">4</span>
+      <span class="step-name">الجودة الشاملة (TQM)</span>
+      <span class="step-desc">منهج يشمل جميع الأفراد والإدارات لتحقيق النجاح بإرضاء الزبائن.</span>
+    </div>
+    <div class="step-item highlight">
+      <span class="step-num">5</span>
+      <span class="step-name">الإدارة الاستراتيجية</span>
+      <span class="step-desc">اعتبار الجودة ميزة تنافسية ودمجها بالتخطيط الاستراتيجي للإدارة العليا.</span>
+    </div>
+  </div>
+  <div class="exam-tip">
+    <strong>⚠️ معلومة امتحانية مهمة جداً (التداخل):</strong> المراحل متداخلة وليست منفصلة:
+    الرقابة الإحصائية تتضمن المعاينة ➔ توكيد الجودة يتضمن الرقابة الإحصائية ➔ إدارة الجودة الشاملة تتضمن توكيد الجودة ➔ الإدارة الاستراتيجية ترافق المراحل السابقة وتستفيد منها.
+  </div>
+
+  <div class="sec-title">3. أهمية دراسة الجودة في المنظمات (4 جوانب)</div>
+  <div class="row">
+    <div class="col box">
+      <strong>1. التكاليف وحصة السوق (Costs & Market Share):</strong>
       <ul>
-        <li><strong>سبب فشل الأنشطة:</strong> غياب الكوادر العلمية المنظمة.</li>
-        <li><strong>سبب تزايد الأهمية:</strong> العولمة، الأسواق المشتركة، وتوسع الشركات والبنوك (إهمالها يضر بالمجتمع).</li>
-        <li><strong>أمثلة:</strong> الجامعات، المدارس، المستشفيات، البنوك، الفنادق، البريد، الأوقاف، مجالس المدن، المنظمات الدولية.</li>
-        <li><strong>الهدف:</strong> نظام إداري كفوء وفعال يطور الخدمات ويحقق التنمية ويلبي حاجات المواطنين.</li>
+        <li>زيادة المبيعات، الحصة السوقية، رضا الزبائن، والأرباح.</li>
+        <li>تقليل المنتجات المعيبة، وتكاليف الخردة وإعادة العمل، وتكاليف الضمان.</li>
+        <li>زيادة الإنتاجية وخفض تكاليف التصنيع.</li>
       </ul>
     </div>
-
-    <div class="card">
-      <div class="card-title">2 و 3. تعريف الإدارة والمنشأة الخدمية</div>
+    <div class="col box">
+      <strong>2. المسؤولية القانونية للسلعة (Product Liability):</strong>
+      <p>تتحمل المنظمة المسؤولية القانونية والدعاوى القضائية عند حدوث أضرار بسبب:</p>
       <ul>
-        <li><strong>تعريف الإدارة:</strong> عملية توجيه النشاط التنفيذي في المؤسسات للارتقاء بمستوى الأداء وتحقيق الأهداف بأقل تكلفة وأسرع وقت <em>(أساس الإدارة واحد في الصناعية والخدمية)</em>.</li>
-        <li><strong>المنشأة الخدمية:</strong> منظمة تحول مدخلات مادية وغير مادية إلى مخرجات غير ملموسة محسوسة كخبرات وتجارب (مثل التعليم: مبانٍ وكتب ← معرفة).</li>
-        <li><strong>أمثلتها:</strong> المصارف، التأمين، المستشفيات، السياحة، الاتصالات، الصيانة، الإعلام.</li>
+        <li>التصميم الخاطئ للسلعة.</li>
+        <li>تصنيع منتجات معيبة.</li>
+        <li>استخدام عمال غير مهرة أو غير مدربين.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col box">
+      <strong>3. سمعة المنظمة (Reputation):</strong>
+      <ul>
+        <li>تحسين سمعة المنظمة في الأسواق.</li>
+        <li>جذب الموظفين ذوي الخبرة.</li>
+        <li>زيادة مبيعات المنتجات الجديدة.</li>
+        <li>تسهيل الحصول على القروض من المؤسسات المالية.</li>
+      </ul>
+    </div>
+    <div class="col box">
+      <strong>4. التطبيقات الدولية (International Implications):</strong>
+      <ul>
+        <li>المنافسة في الأسواق العالمية وبناء ولاء الزبائن.</li>
+        <li>تمييز المنتجات وتخفيض تكاليف التسويق.</li>
+        <li>تحسين سمعة المنظمة والدولة وزيادة القدرة التنافسية.</li>
       </ul>
     </div>
   </div>
 
-  <div class="grid-2">
-    <div class="card">
-      <div class="card-title">4. خصائص المنشآت الخدمية <span class="badge">4 خصائص</span></div>
-      <ol>
-        <li>مشاركة العميل المباشرة في الإنتاج أو الحصول على الخدمة.</li>
-        <li>لا تُمتلك ولا تُخزن.</li>
-        <li>تفنى عند تقديمها (كمقعد القطار الفائت).</li>
-        <li>صعوبة تنميط المخرجات لارتباطها بطلبات العملاء.</li>
-      </ol>
-    </div>
-
-    <div class="card">
-      <div class="card-title">5. المنافسة والاستراتيجيات (العميل سيد السوق)</div>
-      <p><strong>عوامل الميزة التنافسية (3):</strong> تميز الكوادر وبناء علاقات مستمرة، جودة الخدمات، تطور التكنولوجيا.</p>
-      <p style="margin-top:4px;"><strong>الاستراتيجيات التنافسية (4):</strong> الجودة الفنية للخدمة، السعر المناسب، الطابع المميز للخدمة، المزيج الخدمي.</p>
-    </div>
-  </div>
-
-  <table>
-    <thead>
-      <tr>
-        <th style="width:22%;">6. أبعاد الجودة الشاملة (3)</th>
-        <th style="width:25%;">التوقيت</th>
-        <th>التفاصيل والمعيار</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>الجودة المتوقعة</strong></td>
-        <td>قبل الخدمة</td>
-        <td>تتأثر بالاتصالات التسويقية، حاجات العملاء، الطابع المميز، ووعود مقدم الخدمة.</td>
-      </tr>
-      <tr>
-        <td><strong>الجودة المجربة</strong></td>
-        <td>أثناء الخدمة</td>
-        <td>تنقسم إلى: <strong>جودة فنية</strong> (ماذا يُقدم) و<strong>جودة وظيفية</strong> (كيف يُقدم).</td>
-      </tr>
-      <tr>
-        <td><strong>الجودة المدركة</strong></td>
-        <td>بعد المقارنة</td>
-        <td>إذا المتوقعة &gt; المجربة ← <strong>جودة منخفضة</strong> | إذا المجربة &ge; المتوقعة ← <strong>جودة عالية</strong>.</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <div class="grid-2">
-    <div class="card">
-      <div class="card-title">7. خصائص الصناعات الخدمية <span class="badge">4 خصائص</span></div>
-      <ol>
-        <li>منتجات غير ملموسة باتصال مباشر.</li>
-        <li>تحتاج استثمارات تكنولوجية وكوادر عالية التأهيل.</li>
-        <li>ردود فعل العملاء فورية تؤثر على الربحية والاستمرارية.</li>
-        <li>نموها غالباً عضوي ذاتي.</li>
-      </ol>
-    </div>
-
-    <div class="card">
-      <div class="card-title">8. أسس ثقافة الخدمة <span class="badge">8 أسس</span></div>
-      <ol>
-        <li>مدخل شمولي بقيم وأهداف واضحة.</li>
-        <li>أهداف استراتيجية تُحقق حتى بالظروف الصعبة.</li>
-        <li>الجودة غرض أساسي بمستوى ثابت يرضي التوقعات أو يفوقها.</li>
-        <li>العملاء أطراف علاقة لا مجرد أهداف بيع.</li>
-        <li>اتساق سلوك الإدارة وقيمها مع العملاء والعاملين.</li>
-        <li>كثرة المنافسين ذوي الخدمات المتميزة.</li>
-        <li>استخدام التكنولوجيا لدعم العلاقة.</li>
-        <li>التركيز على الحلول المبتكرة لا الفنية فقط.</li>
-      </ol>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-title">9 و 10. نظام العمليات وأهميته</div>
-    <p><strong>التعريف:</strong> وسائل وأساليب تحول المدخلات لخدمات، ويتأثر بالبيئة الخارجية (الحكومة، القوانين، المنافسون، المناخ السياسي).</p>
-    <div class="flow-box">
-      مثال المستشفى: مدخلات (مرضى، أطباء، تمريض، مبانٍ، أسرة، عمال) ➔ عمليات فنية (استقبال، فحص، معاينة، تشخيص، مكافحة أمراض، تصوير، علاج) + عمليات إدارية (تخطيط، توجيه، رقابة) ➔ مخرجات (رعاية صحية)
-    </div>
-    <p><strong>أهمية نظم العمليات (3):</strong> (1) زيادة الإنفاق على المشاريع الخدمية، (2) المساهمة في الناتج القومي، (3) توفير فرص عمل.</p>
-  </div>
-
-  <div class="grid-2">
-    <div class="card">
-      <div class="card-title">11. خصائص نظام العمليات <span class="badge">6 خصائص</span></div>
-      <ol>
-        <li>مخرجات غير ملموسة تُقاس بالاستخدام.</li>
-        <li>تستهلك وقت تقديمها ولا تُخزن.</li>
-        <li>قيود على حجم الإنتاج للحفاظ على الجودة.</li>
-        <li>صعوبة تخطيط الطاقة لارتباطها بحضور العميل.</li>
-        <li>محدودية الحجم لتلبية المنطقة الجغرافية.</li>
-        <li>الاعتماد على الابتكار والإبداع في التقديم.</li>
-      </ol>
-    </div>
-
-    <div class="card">
-      <div class="card-title">12 و 13. مصادر الربح ومنظومة العميل</div>
-      <p><strong>مصادر الربح (5) (من التشغيل الفعال للعلاقة):</strong> تأثر الطلب بحجم ونوعية المعلومات؛ تأثر الأسعار بطريقة التقديم والاتصال؛ استمرار العلاقة بحسب المنفعة المقدرة؛ التطوير المستمر لحزمة الخدمات؛ اعتبار العميل سيد السوق والمحافظة عليه.</p>
-      <p style="margin-top:4px;"><strong>منظومة العلاقة مع العملاء:</strong> مشاركة العميل <strong>(ذهنية، عاطفية، جسدية)</strong> في 4 وظائف: تحديد مواصفات الخدمة، المساهمة في جودتها، تطويرها، وتسويقها <em>(بشرط توفير المعلومات والوسائل والمعارف له)</em>.</p>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-title">14. العملية الإدارية في المؤسسات الخدمية</div>
-    <p><strong>أولاً: التخطيط:</strong> يحافظ على اهتمام المستفيد، يطور الخدمة، يوظف التكنولوجيا، يحسن التشغيل والتسهيلات، يزيد الجاذبية والرضا، ويحدد القدرة على تلبية الطلب المتغير. <strong>خطواته (3):</strong> تحديد الأهداف ← تحديد الاستراتيجيات والسياسات ← متابعة التنفيذ وتعديل الخطة. <em>(الرضا يتأثر بالخدمة الأساسية والتكميلية وطريقة وزمان ومكان التقديم)</em>.</p>
-    <p style="margin-top:4px;"><strong>ثالثاً: القيادة الإدارية (4):</strong> القبول القسري بثورة التغيير؛ التكيف مع المستجدات والظروف؛ إفساح المجال للابتكار وحرية العاملين المباشرين؛ الالتزام بالقيم المشتركة والعمل الجماعي وتحفيز المبادرة.</p>
-  </div>
-
-  <table>
-    <thead>
-      <tr>
-        <th style="width:18%;">ثانياً: الهياكل التنظيمية</th>
-        <th>الخصائص والمميزات</th>
-        <th style="width:32%;">مجالات الاستخدام وشروط النجاح</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>الهيكل المفلطح</strong></td>
-        <td>مستويات إدارية قليلة، نطاق إدارة واسع، عمل جماعي، قصر خطوط السلطة الرأسية، سهولة الاتصال الأفقي، سرعة القرارات، وأقل تكلفة.</td>
-        <td>يناسب الكوادر المتشابهة بالتأهيل والخبرة. <em>(يمكن الجمع بين أكثر من نمط تنظيمي)</em>.</td>
-      </tr>
-      <tr>
-        <td><strong>هيكل المصفوفة</strong></td>
-        <td>مجموعات مشروعات مؤقتة محددة زمنياً؛ لكل فرد <strong>دور دائم</strong> (متخصص) و<strong>دور مؤقت</strong> (للمشروع).</td>
-        <td><strong>يناسب:</strong> الاستشارات، الخدمات البحرية، التوكيلات التجارية، الشركات السياحية.<br><strong>فعاليته تعتمد على:</strong> العمل الجماعي، الالتزام بالزمن، وضبط التكاليف.</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <div class="highlight-box">
-    <strong>🗺️ خريطة الحفظ السريعة للقسم الأول:</strong> الإدارة (تعريف) | المنشأة (تعريف + 4 خصائص) | المنافسة (3 عوامل + 4 استراتيجيات) | الجودة (3 أبعاد) | الصناعات (4 خصائص) | ثقافة الخدمة (8 أسس) | العمليات (مكونات + 3 أهمية + 6 خصائص) | الربح (5 مصادر) | مشاركة العميل (3 أنواع + 4 وظائف) | التخطيط (6 فوائد + 3 خطوات) | الهياكل (المفلطح vs المصفوفة) | القيادة (4 خصائص).
-  </div>
-
-  <!-- ================= القسم الثاني ================= -->
   <div class="page-break"></div>
-  <div class="part-title green">القسم الثاني: المؤسسات التعليمية (الجامعات والكليات)</div>
 
-  <div class="grid-2">
-    <div class="card">
-      <div class="card-title">أولاً: دور الجامعات ووظائفها</div>
-      <ul>
-        <li><strong>الدور المجتمعي:</strong> تطوير المجتمع بإدخال أفكار وأساليب علمية وإدارية جديدة، وإعداد أشخاص مؤهلين لبنائه وتحديثه.</li>
-        <li><strong>الوظائف:</strong> تخريج طلاب بكفاءات عالية، إنتاج المعرفة وتطويرها، نقلها ونشرها، والبحث العلمي والتطبيق والاستشارات، عبر مناهج علمية متطورة قابلة للتحديث.</li>
-      </ul>
-    </div>
+  <div class="sec-title">4. أبعاد الجودة الثمانية عند ديفيد غارفين (David A. Garvin)</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:24%;">البُعد (Dimension)</th>
+        <th style="width:36%;">المعنى العلمي</th>
+        <th style="width:22%;">سؤال التمييز بالامتحان</th>
+        <th style="width:18%;">مثال (السيارة)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. الأداء (Performance)</strong></td>
+        <td>الصفات الأساسية لتشغيل السلعة أو تقديم الخدمة.</td>
+        <td>هل يؤدي وظيفته الأساسية؟</td>
+        <td>السرعة والمكابح</td>
+      </tr>
+      <tr>
+        <td><strong>2. السمات (Features)</strong></td>
+        <td>الخصائص الإضافية المكملة للوظيفة الأساسية.</td>
+        <td>ما المميزات الإضافية فيه؟</td>
+        <td>التجهيزات الإضافية</td>
+      </tr>
+      <tr>
+        <td><strong>3. الموثوقية (Reliability)</strong></td>
+        <td>احتمال عدم فشل السلعة خلال فترة محددة.</td>
+        <td>هل يتعطل كثيراً؟</td>
+        <td>عدم تعطلها باستمرار</td>
+      </tr>
+      <tr>
+        <td><strong>4. المطابقة (Conformance)</strong></td>
+        <td>مدى مطابقة السلعة للمواصفات والمعايير المحددة.</td>
+        <td>هل يطابق المواصفات؟</td>
+        <td>مطابقة أجزائها للمواصفات</td>
+      </tr>
+      <tr>
+        <td><strong>5. المتانة (Durability)</strong></td>
+        <td>مدة استخدام السلعة قبل أن تتعطل أو تحتاج لاستبدال.</td>
+        <td>كم يعيش المنتج؟</td>
+        <td>طول عمرها الافتراضي</td>
+      </tr>
+      <tr>
+        <td><strong>6. القابلية للخدمة (Serviceability)</strong></td>
+        <td>سهولة وسرعة ودقة إصلاح السلعة.</td>
+        <td>هل إصلاحه سهل؟</td>
+        <td>سهولة إصلاحها</td>
+      </tr>
+      <tr>
+        <td><strong>7. الجماليات (Aesthetics)</strong></td>
+        <td>الشكل والملمس والصوت والطعم والرائحة.</td>
+        <td>هل شكله/صوته جذاب؟</td>
+        <td>شكلها وصوتها</td>
+      </tr>
+      <tr>
+        <td><strong>8. الجودة المدركة (Perceived)</strong></td>
+        <td>انطباع الزبون عن الجودة من خلال السمعة والعلامة التجارية.</td>
+        <td>هل يثق بالعلامة التجارية؟</td>
+        <td>سمعة الشركة المصنعة</td>
+      </tr>
+    </tbody>
+  </table>
 
-    <div class="card">
-      <div class="card-title">ثانياً: متطلبات تطوير التعليم الجامعي <span class="badge green">5 متطلبات</span></div>
-      <p style="font-size:8.3pt; color:#475569; margin-bottom:2px;">* المشكلة ليست نقص الموارد فقط بل طريقة إدارتها:</p>
-      <ol>
-        <li>استراتيجيات وخطط علمية قابلة للتنفيذ.</li>
-        <li>تنفيذ السياسات ومتابعتها وتقويمها.</li>
-        <li>قيادات إدارية ذات خبرة وكفاءة وإعداد مسبق.</li>
-        <li>تطوير الإدارة الجامعية نفسها.</li>
-        <li>الاهتمام بالمدخلات والعمليات والمخرجات التعليمية لا الإدارة وحدها.</li>
-      </ol>
-    </div>
-  </div>
-
-  <div class="grid-2">
-    <div class="card">
-      <div class="card-title">ثالثاً: مفهوم التطوير</div>
-      <p>التغيير والتحسين والانتقال لوضع أفضل؛ وهو <strong>جهود مستمرة وطويلة الأمد</strong> لزيادة القدرة على التجديد ومواجهة المشكلات.</p>
-      <ul style="margin-top:3px;">
-        <li>يعتمد على دراسة الواقع والاستعانة بالمتخصصين.</li>
-        <li>يهدف لتجديد المؤسسات وحفظ حيويتها وتكيفها.</li>
-        <li>يشمل تحسين حل المشكلات وتشجيع الإبداع واستخدام المعرفة العلمية والسلوكية.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <div class="card-title">رابعاً: قيادة عملية التطوير <span class="badge green">5 ركائز</span></div>
-      <ol>
-        <li>التخلص من الروتين والتمسك الأعمى بالتقاليد.</li>
-        <li>تشجيع التفكير الحر والتجديد.</li>
-        <li>اختيار قيادات قادرة على التطوير <em>(المنصب لا يعني قيادة ناجحة)</em>.</li>
-        <li>استخدام التكنولوجيا ومواكبة التغيرات.</li>
-        <li>الاهتمام بتطبيق القوانين لا تغييرها شكلياً فقط.</li>
-      </ol>
-    </div>
+  <div class="sec-title">5. ثقافة الجودة في المنظمة (Quality Culture)</div>
+  <div class="def-box">
+    <div class="def-title">مفهوم ومكونات ثقافة الجودة</div>
+    <p>هي نظام من القيم التنظيمية ينتج عنه مناخ مناسب لتأسيس الجودة وتحقيق التحسين المستمر، ويتكون من القيم والتقاليد والإجراءات والتوقعات التي تعزز الجودة. وتقوم على <strong>مكوّنين</strong>:
+    <strong>(1) المكوّن التنظيمي:</strong> المهام والمعايير ومسؤوليات الأفراد ووحدات الخدمات.
+    <strong>(2) المكوّن النفسي:</strong> الفهم والمرونة والمشاركة والآمال والعواطف.</p>
   </div>
 
   <table>
     <thead>
       <tr>
-        <th style="width:22%; background-color:#14532d;">خامساً: المحاور الإدارية (6)</th>
-        <th style="background-color:#14532d;">مضمون كل محور لتطوير الجامعات</th>
+        <th style="width:50%;">✅ مناخ الجودة المطلوب</th>
+        <th style="width:50%; background-color:#991b1b; border-color:#991b1b;">❌ مناخ الجودة المرفوض</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>1. تهيئة المناخ</strong></td>
-        <td>توفير الديمقراطية، المشاركة، تكافؤ الفرص، المساواة، ودعم التنمية.</td>
+        <td>الاستماع إلى الزبون لمعرفة احتياجاته</td>
+        <td>الاعتقاد بأننا نعرف احتياجات الزبون</td>
       </tr>
       <tr>
-        <td><strong>2. التنظيم الجامعي</strong></td>
-        <td>هياكل مناسبة للأهداف وتحديد المسؤوليات والصلاحيات والعلاقات.</td>
+        <td>الجودة مسؤولية كل فرد في المنظمة</td>
+        <td>الجودة مسؤولية قسم ضبط الجودة فقط</td>
       </tr>
       <tr>
-        <td><strong>3. هيئة التدريس</strong></td>
-        <td>أسس علمية لاختيار المدرسين والمعيدين وترقيتهم وتقويمهم ورعايتهم مادياً وصحياً واجتماعياً.</td>
+        <td>منع تكرار المنتجات المعيبة من الجذور</td>
+        <td>مجرد منع وصول المنتجات المعيبة للزبون</td>
       </tr>
       <tr>
-        <td><strong>4. القيادات</strong></td>
-        <td>اختيارها وفق الكفاءة، وتدريبها ومتابعة أدائها وتقويمها.</td>
+        <td>الجودة غير المقبولة تكلف أكثر</td>
+        <td>اعتبار الجودة نشاطاً مكلفاً</td>
       </tr>
       <tr>
-        <td><strong>5. التمويل</strong></td>
-        <td>تنويع مصادره وربطه بمستوى الأداء مع حفظ استقلال الجامعة.</td>
-      </tr>
-      <tr>
-        <td><strong>6. تقويم الأداء</strong></td>
-        <td>معايير واضحة وعادلة بعيداً عن المحاباة والتمييز.</td>
+        <td>التحسين المستمر</td>
+        <td>التحسين لمرة واحدة</td>
       </tr>
     </tbody>
   </table>
 
-  <div class="grid-2">
-    <div class="card">
-      <div class="card-title">سادساً: الأهداف العامة للجامعات <span class="badge green">4 أهداف</span></div>
+  <div class="row">
+    <div class="col box">
+      <strong>عوامل النجاح الحرجة لثقافة الجودة (CSF - 5):</strong>
       <ol>
-        <li>نشر المعرفة العلمية (برامج وشهادات).</li>
-        <li>تطوير المعرفة وتعميقها (بحوث، كتب، مجلات).</li>
-        <li>خدمة المجتمع وتلبية احتياجاته وحل مشكلاته.</li>
-        <li>إعداد كوادر مؤهلة تحسّن أداء المؤسسات.</li>
+        <li>الأهداف والقياسات (Goals & Measurements).</li>
+        <li>قيادة الإدارة العليا.</li>
+        <li>التمكين والتنمية الذاتية.</li>
+        <li>المشاركة.</li>
+        <li>الاعتراف بالجهود والمكافآت.</li>
       </ol>
     </div>
-
-    <div class="card">
-      <div class="card-title">سابعاً: معوقات الأداء الجيد</div>
+    <div class="col box">
+      <strong>خصائص ثقافة الجودة (5 أساسية + أفكار مساندة):</strong>
       <ul>
-        <li>غياب وضوح الأهداف وقابليتها للقياس.</li>
-        <li>ضعف التوفيق بين أهداف الجامعة العلمية وأهداف المجتمع.</li>
-        <li>تقييد الحرية الأكاديمية.</li>
-        <li>خلل آليات قبول الطلاب واختيار التدريسيين والقيادات.</li>
-        <li>ضعف الاستقلال المالي والإداري للكليات.</li>
+        <li><strong>الأمانة والصدق (Honesty):</strong> قول الحقيقة والعمل الصحيح.</li>
+        <li><strong>الثقة (Trust):</strong> بين العاملين والإدارة، وبين المنظمة وزبائنها.</li>
+        <li><strong>النزاهة (Integrity):</strong> الشرف والمسؤولية والاعتماد على الفرد.</li>
+        <li><strong>الخلو من اللوم (Guiltless):</strong> معالجة الأسباب دون الاكتفاء بالتوبيخ.</li>
+        <li><strong>الإنجاز طويل الأجل:</strong> الجودة تحتاج وقتاً واستمرارية.</li>
+        <li><em>أفكار أساسية أيضاً:</em> العمل الجماعي، التركيز على الزبون، تحسين الأداء، التعاون مع الموردين.</li>
       </ul>
-      <p style="font-size:8.3pt; color:#166534; margin-top:2px;"><strong>الأساس:</strong> أهداف واضحة قابلة للقياس وقرارات مبنية على الكفاءة والاحتياجات الفعلية.</p>
     </div>
   </div>
 
-  <div class="grid-2">
-    <div class="card">
-      <div class="card-title">ثامناً: مشكلات جامعات العالم الثالث <span class="badge green">7 مشكلات</span></div>
-      <ol>
-        <li>النظام الأبوي التقليدي الرافض للمشاركة.</li>
-        <li>الأعداد الكبيرة من الطلاب فوق الإمكانات.</li>
-        <li>الروتين والبيروقراطية.</li>
-        <li>الاعتماد على الكتاب الجامعي فقط (يحد من البحث والإبداع).</li>
-        <li>سيادة الرجل الواحد وضعف الرقابة.</li>
-        <li>ضعف مشاركة الطلاب والمؤسسات الاقتصادية وغياب الارتباط بسوق العمل.</li>
-        <li>ضعف ضبط المدخلات والعمليات والمخرجات.</li>
-      </ol>
-    </div>
-
-    <div class="card">
-      <div class="card-title">تاسعاً: إجراءات تطوير التعليم الجامعي <span class="badge green">8 إجراءات</span></div>
-      <ol>
-        <li>التطلع للمستقبل والاستعداد للتغيرات.</li>
-        <li>تغيير النظرة للتعليم الجامعي والاهتمام به.</li>
-        <li>التوازن بين الهوية الوطنية والانفتاح العالمي.</li>
-        <li>التوازن بين التخصص العلمي والمعرفة العامة.</li>
-        <li>تهيئة الجو المناسب للتغيير.</li>
-        <li>انتقاء تجارب وثقافات مناسبة لظروف البلد.</li>
-        <li>نشر ثقافة التغيير بالمجتمع والجامعة.</li>
-        <li>اختيار القيادات على أساس الكفاءة والقدرة على التطوير.</li>
-      </ol>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-title">عاشراً: التحديات التي تواجه الجامعات والكليات <span class="badge green">تحديان رئيسيان</span></div>
-    <ol>
-      <li><strong>تصحيح النظرة للمعرفة وإيصالها:</strong> امتلاك المعرفة لا يعني القدرة على نقلها؛ يجب أن تكون قابلة للتعليم والنقل والاستفادة، وهي تزيد عند المتلقي دون أن تنقص عند الناقل.</li>
-      <li><strong>قبول الطلاب وعدم الاكتفاء بالمعدل:</strong> الاعتماد على المعدل وحده يهمل المواهب والقدرات الشخصية؛ والحل وجود <strong>لجنة قبول خبيرة</strong> لاكتشاف المواهب والاستعدادات.</li>
-    </ol>
-  </div>
-
-  <!-- ================= القسم الثالث ================= -->
+  <!-- ==================== الفصل الثاني ==================== -->
   <div class="page-break"></div>
-  <div class="part-title purple">القسم الثالث: الخدمات المصرفية والمشافي (ص 54 – 73)</div>
-
-  <table>
-    <thead>
-      <tr>
-        <th style="width:24%; background-color:#581c87;">أولاً: الخدمات المصرفية</th>
-        <th style="background-color:#581c87;">آلية العمل والفائدة للمصرف والعميل</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>ادخار المناسبات</strong></td>
-        <td>للسياحة، الحج، الزواج، والتعليم؛ بفوائد مجزية وتسهيلات ائتمانية حسب المدخر، وتجمع أموالاً طويلة الأجل للمصرف.</td>
-      </tr>
-      <tr>
-        <td><strong>البطاقة الائتمانية</strong></td>
-        <td>شراء من محلات متعاقدة يسدد المصرف عنها ويسترد من العميل خلال مدة (مع فوائد عند التأخير)، وعمولة للمصرف من المحلات.</td>
-      </tr>
-      <tr>
-        <td><strong>الخدمات الكمبيوترية</strong></td>
-        <td>ربط أجهزة المحلات بحاسوب المصرف للدفع الإلكتروني وتقليل النقود والشيكات مقابل عمولة.</td>
-      </tr>
-      <tr>
-        <td><strong>إدارة الممتلكات والتركات</strong></td>
-        <td>إدارة أموال وممتلكات المتعاملين في حياتهم أو بعد وفاتهم وحماية حقوق القُصّر حتى سن الرشد.</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <div class="grid-2">
-    <div class="card">
-      <div class="card-title">أهداف تقديم الخدمات المصرفية <span class="badge purple">4 أهداف</span></div>
-      <ol>
-        <li>الترويج وجذب متعاملين جدد.</li>
-        <li>زيادة الموارد والأرباح بالاحتفاظ بالأموال طويلاً.</li>
-        <li>توظيف فوائض الأفراد لتمويل المشاريع والتنمية.</li>
-        <li>تحقيق العمولات والعوائد.</li>
-      </ol>
-    </div>
-
-    <div class="card">
-      <div class="card-title">ثانياً: مصادر تمويل المصارف التجارية <span class="badge purple">3 مصادر</span></div>
-      <ol>
-        <li><strong>داخلية:</strong> رأس المال المدفوع، الأرباح المحتجزة، الاحتياطيات (اختيارية/إجبارية)، الأرباح غير الموزعة.</li>
-        <li><strong>خارجية:</strong> البنك المركزي، القروض طويلة الأجل.</li>
-        <li><strong>مختلفة:</strong> القروض المتبادلة، التأمينات المختلفة، ودائع المصارف الخارجية.</li>
-      </ol>
-    </div>
+  <div class="chapter-header amber">
+    <h2>الفصل الثاني: أهم رواد الجودة الشاملة</h2>
   </div>
 
-  <div class="grid-2">
-    <div class="card">
-      <div class="card-title">ثالثاً ورابعاً: توظيف الأصول والتنمية</div>
-      <p><strong>مبادئ توظيف الأصول (3):</strong></p>
-      <ul>
-        <li><strong>الربحية:</strong> عائد يغطي المخاطر والتكاليف.</li>
-        <li><strong>السيولة:</strong> مواجهة السحوبات العادية والمفاجئة.</li>
-        <li><strong>الضمان:</strong> استرداد القروض في الأجل المتفق عليه.</li>
-      </ul>
-      <p style="margin-top:3px;"><strong>تمويل خطط التنمية الاجتماعية:</strong> تمويل رأس المال العامل (مشتريات، مخزون) والأصول الثابتة (آلات، معدات، توسع)، وجمع المدخرات والودائع طويلة الأجل وتوجيهها للنشاط الاقتصادي.</p>
+  <!-- 1. شيوارت -->
+  <div class="pioneer-card">
+    <div class="pioneer-header">
+      <span class="pioneer-name">1. والتر شيوارت (Walter A. Shewhart) | 1891–1967</span>
+      <span class="pioneer-badge">المعلم الأول في الرقابة المعاصرة</span>
     </div>
-
-    <div class="card">
-      <div class="card-title">خامساً: القروض الهالكة وعلاجها</div>
-      <p><strong>أسباب الخسائر:</strong> منح تسهيلات رغم التحليلات السلبية، ضعف الاتصال والمتابعة أو سوء تقدير أوضاع المتعاملين، تدخل مسؤولين أو سوء إدارة.</p>
-      <p style="margin-top:4px;"><strong>العلاج (4):</strong></p>
-      <ol>
-        <li>تحليل دقيق للمخاطر الائتمانية.</li>
-        <li>فهم أوضاع الزبائن المالية.</li>
-        <li>تدريب العاملين على التقييم.</li>
-        <li>تحسين الرقابة والإدارة والقرارات.</li>
-      </ol>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-title">سادساً: التنظيم الإداري للمصارف (يتأثر بنظام البلد، حجم المصرف، وطبيعة أعماله)</div>
     <ul>
-      <li><strong>واجبات الإدارة الحديثة (6):</strong> هياكل تنظيمية، دراسة القوى العاملة، تبسيط الإجراءات، العلاقات العامة، الأمن المصرفي، التسويق.</li>
-      <li><strong>الأسس الداخلية (2):</strong> (1) <em>تحديد نطاق الإشراف</em> (حجم العمل، أهميته، قدرة الموظفين، تفويض الصلاحيات)؛ (2) <em>تبسيط العمل وتفويضه</em> لتخفيف الضغط وتسريع الإنجاز وتقليل الانتظار.</li>
-      <li><strong>واجبات مجلس الإدارة (5):</strong> السياسات العامة واللجان، اختيار وتدريب الموظفين الرئيسيين، الأنظمة والتعليمات، الرقابة والمتابعة، والمسؤولية القانونية عن الإهمال <em>(النجاح يعتمد على الإدارة والمسؤولين لا العقوبات والقوانين فقط)</em>.</li>
+      <li>عمل في مختبرات بيل للهواتف (Bell Laboratories) وأسهم في تأسيس <strong>الرقابة الإحصائية على الجودة (SQC)</strong>.</li>
+      <li>قدّم الأساليب الإحصائية وابتكر <strong>خريطة الرقابة (Control Chart)</strong>.</li>
+      <li>نشر كتابه الشهير عام 1931 بعنوان: <em>«الرقابة الاقتصادية على جودة السلعة المصنعة»</em>.</li>
     </ul>
   </div>
 
-  <table>
-    <thead>
-      <tr>
-        <th style="width:24%; background-color:#581c87;">سابعاً: وظائف المشافي (5)</th>
-        <th style="background-color:#581c87;">الأنشطة والمهام التفصيلية</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>1. علاجية</strong></td>
-        <td>تشخيص، أدوية، جراحة.</td>
-      </tr>
-      <tr>
-        <td><strong>2. وقائية</strong></td>
-        <td>كشف مبكر، فحوص وأشعة، وقاية من الأوبئة.</td>
-      </tr>
-      <tr>
-        <td><strong>3. تعليمية وتدريبية وبحثية</strong></td>
-        <td>تدريب كوادر، تطوير مهارات، أبحاث وتطوير أدوية وأجهزة.</td>
-      </tr>
-      <tr>
-        <td><strong>4. بيئية</strong></td>
-        <td>صحة عامة، حماية الهواء والماء والطعام، تقليل التلوث.</td>
-      </tr>
-      <tr>
-        <td><strong>5. إعادة تأهيل</strong></td>
-        <td>أزمات/كوارث/حروب، أمراض مزمنة وإعاقات، وعلاج المدمنين.</td>
-      </tr>
-    </tbody>
-  </table>
+  <!-- 2. ديمنغ -->
+  <div class="pioneer-card gold">
+    <div class="pioneer-header">
+      <span class="pioneer-name">2. إدواردز ديمنغ (W. Edwards Deming)</span>
+      <span class="pioneer-badge">أبو التحسين المستمر • 14 نقطة • PDCA</span>
+    </div>
+    <p style="margin-bottom:5px;"><strong>أهم أفكاره:</strong> الجودة مسؤولية الإدارة لا العامل وحده؛ التخلص من الهدر؛ التركيز على الزبون؛ الأساليب الإحصائية؛ التدريب المستمر؛ العمل الجماعي؛ بيئة عمل آمنة؛ التحسين المستمر.</p>
 
-  <div class="grid-2">
-    <div class="card">
-      <div class="card-title">ثامناً وتاسعاً: التنظيم وأقسام المشفى</div>
-      <p><strong>الأطر التنظيمية تختلف حسب:</strong> طبيعة الوظائف والخدمات، عدد المرضى، المساحة الجغرافية، عدد الكوادر، حجم المشفى والأقسام والمستويات، ودرجة المركزية ونمط القيادة.</p>
-      <p style="margin-top:4px;"><strong>الأقسام:</strong></p>
-      <ul>
-        <li><strong>طبية تنفيذية:</strong> مرتبطة مباشرة بالأهداف الأساسية (باطنية، ولادة، أشعة، أطفال، مسالك بولية، تحاليل — وبأدائها ينجح المشفى).</li>
-        <li><strong>إدارية وخدمية مساعدة:</strong> داعمة مثل المالية والخدمات.</li>
-      </ul>
+    <div class="box" style="background-color:#fffbeb; border-color:#fde68a;">
+      <strong style="color:#92400e;">أ. نقاط ديمنغ الأربعة عشر (The 14 Points):</strong>
+      <ol class="two-col-list" style="margin-top:3px; font-size:8.7pt;">
+        <li>خلق هدف مستقر لتحسين السلعة والخدمة للمنافسة والبقاء.</li>
+        <li>تبني فلسفة جديدة.</li>
+        <li>التوقف عن الاعتماد على الفحص المكثف، وبناء الجودة داخل السلعة.</li>
+        <li>عدم اختيار الموردين على أساس السعر فقط، وتخفيض التكلفة الكلية.</li>
+        <li>التحسين المستمر في التخطيط والإنتاج والخدمة وتخفيض الهدر.</li>
+        <li>استخدام الطرق الحديثة في التعليم والتدريب.</li>
+        <li>تبني طرق حديثة في الإشراف ومساعدة العمال.</li>
+        <li>إزالة الخوف وتوفير الأمان والاطمئنان في العمل.</li>
+        <li>إزالة الحواجز والخلافات بين الأقسام والإدارات.</li>
+        <li>التخلي عن الشعارات والهتافات غير العملية.</li>
+        <li>إزالة معايير العمل التي تعيق الجودة، وتطوير الإدارة بالأهداف.</li>
+        <li>إزالة الحواجز التي تمنع العمال من الإبداع والابتكار.</li>
+        <li>إقامة برامج التعليم والتدريب والتحسين الذاتي لجميع العاملين.</li>
+        <li>إشراك جميع العاملين في مجموعات عمل بدعم الإدارة العليا.</li>
+      </ol>
     </div>
 
-    <div class="card">
-      <div class="card-title">عاشراً: اللجان الطبية وشروط نجاحها</div>
-      <ul>
-        <li><strong>لجان دائمة:</strong> اختيار وتعيين، تأديب، شراء، تطوير، مراقبة جودة.</li>
-        <li><strong>لجان دراسة الحالات الطبية:</strong> حالات مستعصية، تقارير طبية، إجازات مرضية، سفر للعلاج، تقدير العجز، إحالة للتقاعد الصحي.</li>
-      </ul>
-      <p style="margin-top:4px;"><strong>شروط نجاحها (3):</strong> عدم إعاقة العمل اليومي، أعضاء متخصصون، ورؤساء يديرون الوقت والاجتماعات بكفاءة.</p>
+    <div class="row">
+      <div class="col box">
+        <strong>ب. مثلث ديمنغ (3 أضلاع):</strong>
+        <ol>
+          <li>دعم ومؤازرة الإدارة للتحسين.</li>
+          <li>تحسين العلاقات الداخلية.</li>
+          <li>تطبيق المنهج الإحصائي.</li>
+        </ol>
+        <strong style="display:block; margin-top:5px;">ج. دورة ديمنغ / شيوارت (PDCA):</strong>
+        <ul>
+          <li><strong>Plan (خطط):</strong> تحديد الأهداف والموارد والمخاطر.</li>
+          <li><strong>Do (نفذ):</strong> تنفيذ ما تم التخطيط له.</li>
+          <li><strong>Check (افحص):</strong> قياس النتائج ومقارنتها بالأهداف.</li>
+          <li><strong>Act (اتخذ القرار):</strong> اتخاذ الإجراءات والتحسين.</li>
+        </ul>
+      </div>
+
+      <div class="col box">
+        <strong>د. الأمراض السبعة القاتلة لديمنغ:</strong>
+        <ol style="font-size:8.6pt;">
+          <li>عدم استقرار الهدف للتخطيط للمنتج أو الخدمة.</li>
+          <li>التركيز على الأرباح قصيرة الأجل.</li>
+          <li>تقويم الأداء ونظام العلاوات أو المراجعة السنوية.</li>
+          <li>حراك الإدارة والتنقل بين الوظائف.</li>
+          <li>الإدارة باستخدام الأرقام الظاهرية.</li>
+          <li>التكاليف الطبية الباهظة.</li>
+          <li>تكاليف المسؤولية القانونية الباهظة.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="box" style="margin-bottom:0;">
+      <strong>هـ. نظام المعرفة العميقة (4 أجزاء مترابطة):</strong>
+      (1) <strong>معرفة النظام:</strong> فهم المنظمة ككل مترابط لا أجزاء منفردة |
+      (2) <strong>معرفة التغير:</strong> فهم الاختلافات في المخرجات وتقليلها |
+      (3) <strong>نظرية المعرفة:</strong> لا معرفة دون نظرية والتجربة وحدها لا تكفي |
+      (4) <strong>علم النفس:</strong> فهم الأفراد والفروق بينهم والعلاقات مع القيادة.
     </div>
   </div>
 
-  <div class="grid-2">
-    <div class="card">
-      <div class="card-title">الحادي عشر: التمريض والتغذية</div>
-      <p><strong>التمريض:</strong> دور أساسي في العلاج ومساعدة الأطباء؛ يتطلب رفع المستوى الفني والطبي، التعليم والتدريب واستقطاب المؤهلين، وتحفيز العاملين برواتب وخدمات مناسبة.</p>
-      <p style="margin-top:4px;"><strong>التغذية (جزء علاجي مهم):</strong></p>
-      <ul>
-        <li><strong>أنواعها:</strong> عادية، خاصة حسب المرض، ومخصصة للشفاء.</li>
-        <li><strong>إدارتها:</strong> تحديد الوجبات وفق الفحوص والتحاليل، مراعاة السعرات والأملاح، شروط صحية للتجهيز والتقديم، ومراقبة الكمية والنوعية والرقابة على الجهات الخارجية.</li>
-      </ul>
+  <!-- 3. جوران -->
+  <div class="page-break"></div>
+  <div class="pioneer-card">
+    <div class="pioneer-header">
+      <span class="pioneer-name">3. جوزيف إم. جوران (Joseph M. Juran) | 1904–2008</span>
+      <span class="pioneer-badge">ثلاثية جوران • الزبائن الداخليون والخارجيون</span>
+    </div>
+    <div class="quote-box">«لا تحدث الجودة بالمصادفة، بل يجب أن يكون مخططاً لها».</div>
+
+    <div class="row">
+      <div class="col box">
+        <strong>1. تخطيط الجودة (6 خطوات):</strong>
+        <ol style="font-size:8.6pt;">
+          <li>تحديد أهداف الجودة.</li>
+          <li>تحديد من هم الزبائن.</li>
+          <li>تحديد حاجات الزبائن.</li>
+          <li>تطوير صفات السلعة المستجيبة للحاجات.</li>
+          <li>تطوير العمليات القادرة على إنتاج الصفات.</li>
+          <li>تحديد رقابة العملية وتحويل الخطط لإجراءات.</li>
+        </ol>
+      </div>
+      <div class="col box">
+        <strong>2. رقابة الجودة (3 مراحل):</strong>
+        <ol style="font-size:8.6pt;">
+          <li>تقييم الأداء الفعلي.</li>
+          <li>مقارنة الأداء الفعلي بأهداف الجودة.</li>
+          <li>معالجة الانحرافات.</li>
+        </ol>
+        <strong style="display:block; margin-top:6px;">أنواع الزبائن عند جوران (2):</strong>
+        <ul style="font-size:8.6pt;">
+          <li><strong>خارجيون:</strong> يتأثرون بالسلعة وليسوا أعضاء بالمنظمة (مشترون، حكومة).</li>
+          <li><strong>داخليون:</strong> أفراد وإدارات داخل المنظمة يستلمون مخرجات بعضهم.</li>
+        </ul>
+      </div>
+      <div class="col box">
+        <strong>3. تحسين الجودة (7 خطوات):</strong>
+        <ol style="font-size:8.6pt;">
+          <li>تحديد الأساس للتحسين السنوي.</li>
+          <li>تحديد احتياجات التحسين ووضع الخطط.</li>
+          <li>تشكيل فريق عمل وتحديد مسؤولياته.</li>
+          <li>تجهيز الموارد والتحفيز والتدريب.</li>
+          <li>تشخيص الأسباب.</li>
+          <li>تحديد الحلول.</li>
+          <li>وضع الطرق الرقابية للسيطرة.</li>
+        </ol>
+      </div>
+    </div>
+    <p style="font-size:8.7pt; color:#334155;"><strong>أفكار جوران المهمة:</strong> الإدارة العليا مسؤولة عن تصميم الجودة؛ نشر الأهداف بالمستويات التنفيذية؛ تشكيل مجالس جودة للعمليات الكبيرة؛ التحسين مستمر ولا ينتهي؛ الجودة تشمل السلع والخدمات والعمليات.</p>
+  </div>
+
+  <!-- 4. كروسبي -->
+  <div class="pioneer-card gold">
+    <div class="pioneer-header">
+      <span class="pioneer-name">4. فيليب بي. كروسبي (Philip B. Crosby) | 1926–2001</span>
+      <span class="pioneer-badge">فلسفة العيوب صفر (Zero Defects)</span>
+    </div>
+    <p style="margin-bottom:5px;"><strong>تعريف الجودة عنده:</strong> <strong>المطابقة للمتطلبات (Conformance to Requirements)</strong>، وليس الأناقة أو الفخامة. مؤلف كتاب <em>«الجودة مجانية – Quality Is Free»</em> (1979).</p>
+    <p style="margin-bottom:6px;"><strong>فلسفة العيوب صفر:</strong> صنع السلعة أو تقديم الخدمة بشكل صحيح من المرة الأولى دون عيوب أو إصلاحات لتقليل الأخطاء وإعادة العمل والتكاليف ورفع المطابقة بالاعتماد على التدريب والتعليم.</p>
+
+    <div class="row" style="margin-bottom:0;">
+      <div class="col box" style="margin-bottom:0;">
+        <strong>المبادئ الخمسة الأساسية لكروسبي:</strong>
+        <ol style="font-size:8.7pt;">
+          <li>الجودة هي المطابقة للمتطلبات وليس الأناقة.</li>
+          <li>لا يوجد شيء اسمه مشكلة الجودة بحد ذاتها.</li>
+          <li>الأرخص دائماً أداء العمل بشكل صحيح من المرة الأولى.</li>
+          <li>المقياس الوحيد للأداء هو تكلفة الجودة.</li>
+          <li>معيار الأداء الوحيد هو العيوب صفر (Zero Defects).</li>
+        </ol>
+      </div>
+      <div class="col box" style="margin-bottom:0;">
+        <strong>خطوات برنامج العيوب صفر (14 خطوة):</strong>
+        <ol class="two-col-list" style="font-size:8.3pt;">
+          <li>تأسيس التزام الإدارة.</li>
+          <li>تشكيل فرق تحسين الجودة.</li>
+          <li>تأسيس قياسات الجودة.</li>
+          <li>تقييم تكلفة الجودة.</li>
+          <li>زيادة الوعي بالجودة.</li>
+          <li>تصحيح المشكلات.</li>
+          <li>تخطيط العيوب صفر.</li>
+          <li>تدريب المشرفين والمديرين.</li>
+          <li>عقد يوم صفر عيوب.</li>
+          <li>تشجيع وضع أهداف التحسين.</li>
+          <li>الإبلاغ عن الصعوبات.</li>
+          <li>الاعتراف بالإسهامات.</li>
+          <li>إنشاء مجالس الجودة.</li>
+          <li>تكرار العملية من جديد.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- جداول المقارنة والأرقام -->
+  <div class="sec-title amber">ملخص المقارنات والأرقام الذهبية للامتحان</div>
+  <div class="row">
+    <div class="col">
+      <table>
+        <thead>
+          <tr>
+            <th class="amber-th" style="width:28%;">العالم</th>
+            <th class="amber-th" style="width:30%;">الفكرة المحورية</th>
+            <th class="amber-th">أبرز إسهاماته</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>شيوارت</strong></td>
+            <td>الرقابة الإحصائية</td>
+            <td>خرائط الرقابة والأساليب الإحصائية.</td>
+          </tr>
+          <tr>
+            <td><strong>ديمنغ</strong></td>
+            <td>التحسين المستمر</td>
+            <td>14 نقطة، دورة PDCA، 7 أمراض، المعرفة العميقة.</td>
+          </tr>
+          <tr>
+            <td><strong>جوران</strong></td>
+            <td>ثلاثية الجودة</td>
+            <td>التخطيط والرقابة والتحسين، الزبائن الداخليون/الخارجيون.</td>
+          </tr>
+          <tr>
+            <td><strong>كروسبي</strong></td>
+            <td>العيوب صفر</td>
+            <td>المطابقة للمتطلبات، العمل الصحيح من المرة الأولى.</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
 
-    <div class="card">
-      <div class="card-title">الثاني عشر: مواصفات وشروط إنشاء المشافي</div>
-      <p style="font-size:8.4pt; color:#6b21a8; margin-bottom:3px;">تخضع للمعايير الدولية (WHO، اليونيسيف) وتشريعات وترخيص وزارة الصحة:</p>
-      <ol>
-        <li><strong>الموقع والمساحة:</strong> مساحة كلية، غرف/أقسام/قاعات، طوابق.</li>
-        <li><strong>التجهيزات:</strong> أسرة، فرش، مكاتب، معدات، أجهزة، مختبرات، أدوات طبية.</li>
-        <li><strong>البناء والسلامة:</strong> تهوية، سلالم ومخارج أمان، صرف صحي، دورات مياه وخدمات.</li>
+    <div class="col" style="flex:0.85;">
+      <table>
+        <thead>
+          <tr>
+            <th class="amber-th">الموضوع</th>
+            <th class="amber-th" style="width:22%; text-align:center;">العدد</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>مراحل تطور الجودة (أساسية + استراتيجية)</td><td style="text-align:center;"><strong>4 + 1</strong></td></tr>
+          <tr><td>أبعاد الجودة (غارفين) / أجزاء المعرفة العميقة</td><td style="text-align:center;"><strong>8 / 4</strong></td></tr>
+          <tr><td>عوامل النجاح الحرجة لثقافة الجودة</td><td style="text-align:center;"><strong>5</strong></td></tr>
+          <tr><td>نقاط ديمنغ / الأمراض القاتلة / دورة PDCA</td><td style="text-align:center;"><strong>14 / 7 / 4</strong></td></tr>
+          <tr><td>أقسام ثلاثية جوران / أنواع الزبائن</td><td style="text-align:center;"><strong>3 / 2</strong></td></tr>
+          <tr><td>مبادئ كروسبي / خطوات العيوب صفر</td><td style="text-align:center;"><strong>5 / 14</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ==================== بنك الأسئلة ==================== -->
+  <div class="page-break"></div>
+  <div class="chapter-header">
+    <h2>بنك الأسئلة الامتحانية المتوقعة (اختبر نفسك)</h2>
+  </div>
+
+  <div class="sec-title">أولاً: أسئلة الاختيار من متعدد</div>
+  <div class="quiz-grid">
+    <div class="q-item">
+      <div class="q-title">1. المعلم الأول في الرقابة المعاصرة للجودة هو:</div>
+      أ) ديمنغ &nbsp;|&nbsp; ب) شيوارت &nbsp;|&nbsp; ج) جوران &nbsp;|&nbsp; د) كروسبي
+    </div>
+    <div class="q-item">
+      <div class="q-title">2. عدد أبعاد الجودة عند غارفين هو:</div>
+      أ) 4 &nbsp;|&nbsp; ب) 5 &nbsp;|&nbsp; ج) 7 &nbsp;|&nbsp; د) 8
+    </div>
+    <div class="q-item">
+      <div class="q-title">3. صاحب فلسفة العيوب صفر (Zero Defects) هو:</div>
+      أ) كروسبي &nbsp;|&nbsp; ب) جوران &nbsp;|&nbsp; ج) ديمنغ &nbsp;|&nbsp; د) شيوارت
+    </div>
+    <div class="q-item">
+      <div class="q-title">4. تتكون ثلاثية جوران من:</div>
+      أ) التخطيط والرقابة والتحسين &nbsp;|&nbsp; ب) الفحص والقياس والتدريب &nbsp;|&nbsp; ج) الإنتاج والتسويق والبيع
+    </div>
+    <div class="q-item">
+      <div class="q-title">5. تتكون دورة ديمنغ (PDCA) من:</div>
+      أ) ثلاث مراحل &nbsp;|&nbsp; ب) أربع مراحل &nbsp;|&nbsp; ج) خمس مراحل &nbsp;|&nbsp; د) سبع مراحل
+    </div>
+    <div class="q-item">
+      <div class="q-title">6. الجودة عند كروسبي تعني:</div>
+      أ) الأناقة &nbsp;|&nbsp; ب) السعر المنخفض &nbsp;|&nbsp; ج) المطابقة للمتطلبات &nbsp;|&nbsp; د) المظهر الخارجي
+    </div>
+    <div class="q-item">
+      <div class="q-title">7. المصطلح الإنجليزي لتوكيد الجودة هو:</div>
+      أ) Quality Control &nbsp;|&nbsp; ب) Quality Assurance &nbsp;|&nbsp; ج) Inspection &nbsp;|&nbsp; د) Aesthetics
+    </div>
+    <div class="q-item">
+      <div class="q-title">8. الزبائن الذين يستلمون مخرجات أقسام أخرى داخل المنظمة هم:</div>
+      أ) الخارجيون &nbsp;|&nbsp; ب) الموردون &nbsp;|&nbsp; ج) الداخليون &nbsp;|&nbsp; د) المنافسون
+    </div>
+    <div class="q-item">
+      <div class="q-title">9. عدد الأمراض القاتلة التي حددها ديمنغ:</div>
+      أ) 5 &nbsp;|&nbsp; ب) 7 &nbsp;|&nbsp; ج) 8 &nbsp;|&nbsp; د) 14
+    </div>
+    <div class="q-item">
+      <div class="q-title">10. المرحلة التي تجعل الجودة ميزة تنافسية في التخطيط الاستراتيجي:</div>
+      أ) المعاينة &nbsp;|&nbsp; ب) رقابة الجودة &nbsp;|&nbsp; ج) توكيد الجودة &nbsp;|&nbsp; د) الإدارة الاستراتيجية للجودة
+    </div>
+  </div>
+
+  <div class="ans-key">
+    <strong>🔑 مفتاح الإجابات الصحيحة:</strong>
+    1 (ب) &nbsp;•&nbsp; 2 (د) &nbsp;•&nbsp; 3 (أ) &nbsp;•&nbsp; 4 (أ) &nbsp;•&nbsp; 5 (ب) &nbsp;•&nbsp; 6 (ج) &nbsp;•&nbsp; 7 (ب) &nbsp;•&nbsp; 8 (ج) &nbsp;•&nbsp; 9 (ب) &nbsp;•&nbsp; 10 (د)
+  </div>
+
+  <div class="sec-title amber">ثانياً: أهم الأسئلة المقالية (اشرح / عدّد / قارن)</div>
+  <div class="row">
+    <div class="col box">
+      <strong>أسئلة الفصل الأول:</strong>
+      <ol style="font-size:8.8pt;">
+        <li>عرّف الجودة ووضّح الفرق بين الملاءمة للاستخدام والملاءمة للغرض.</li>
+        <li>اشرح مراحل تطور إدارة الجودة وبيّن تداخلها.</li>
+        <li>عدّد أهمية دراسة الجودة في المنظمات (الجوانب الأربعة).</li>
+        <li>عدّد أبعاد الجودة الثمانية عند غارفين مع شرح كل بُعد ومثال عليه.</li>
+        <li>عرّف ثقافة الجودة واذكر مكوناتها وعوامل نجاحها الحرجة الخمسة.</li>
+        <li>قارن بين مناخ الجودة المطلوب ومناخ الجودة المرفوض.</li>
+        <li>عدّد خصائص ثقافة الجودة الأساسية.</li>
       </ol>
     </div>
+    <div class="col box">
+      <strong>أسئلة الفصل الثاني:</strong>
+      <ol style="font-size:8.8pt;">
+        <li>اشرح نقاط ديمنغ الأربعة عشر لإدارة الجودة.</li>
+        <li>اشرح دورة ديمنغ (PDCA) ومثلث ديمنغ.</li>
+        <li>عدّد الأمراض السبعة القاتلة التي حددها ديمنغ.</li>
+        <li>اشرح مكونات نظام المعرفة العميقة عند ديمنغ.</li>
+        <li>اشرح ثلاثية جوران بالتفصيل (التخطيط، الرقابة، التحسين).</li>
+        <li>قارن بين الزبائن الداخليين والزبائن الخارجيين عند جوران.</li>
+        <li>اشرح فلسفة العيوب صفر وعدّد مبادئ كروسبي الخمسة وخطواته الـ 14.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="exam-tip" style="margin-top:4px;">
+    <strong>🎯 خطة الحفظ الذكية للمراجعة النهائية:</strong>
+    (1) احفظ التعاريف والمصطلحات الإنجليزية أولاً ➔ (2) ثبّت الأرقام والتعدادات من جدول الأرقام الذهبية ➔ (3) اربط كل عالم بفكرته الأساسية من جدول المقارنة ➔ (4) اختبر نفسك بالأسئلة أعلاه غيباً قبل الامتحان.
   </div>
 
 </body>
 </html>
 """
 
-weasyprint.HTML(string=html_content).write_pdf("Service_Management_Summary.pdf")
-print("PDF generated successfully!")
+weasyprint.HTML(string=html_content).write_pdf("Quality_Environment_Summary.pdf")
+print("Quality & Environment PDF generated successfully!")
