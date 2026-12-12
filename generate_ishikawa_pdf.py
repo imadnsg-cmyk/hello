@@ -5,210 +5,197 @@
 يولّد نسختين:
 1. نسخة ويب تفاعلية وأنيقة (ishikawa_presentation.html)
 2. نسخة PDF جاهزة للطباعة والعرض (ishikawa_presentation.pdf) باستخدام WeasyPrint
+تم بناء جميع المخططات والبطاقات البصرية بتقنية HTML/CSS RTL لضمان ظهور الخط العربي بشكل سليم 100%.
 """
 
 from weasyprint import HTML
 
-# رسوم توضيحية بصيغة SVG عالية الدقة مدمجة مباشرة لضمان ظهورها في الويب والـ PDF بنسبة 100% دون روابط معطلة
-SVG_MARKER_COMPARE = """
-<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:340px;height:auto;">
-  <defs>
-    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f0f7ff"/>
-      <stop offset="100%" stop-color="#e0efff"/>
-    </linearGradient>
-  </defs>
-  <rect x="4" y="4" width="352" height="142" rx="14" fill="url(#bg1)" stroke="#93c5fd" stroke-width="1.5"/>
-  <rect x="45" y="48" width="160" height="24" rx="5" fill="#1e3a8a"/>
-  <rect x="205" y="51" width="38" height="18" rx="3" fill="#3b82f6"/>
-  <polygon points="243,53 262,60 243,67" fill="#1d4ed8"/>
-  <rect x="30" y="50" width="15" height="20" rx="3" fill="#60a5fa"/>
-  <text x="125" y="64" fill="#ffffff" font-size="11" font-family="sans-serif" text-anchor="middle" font-weight="bold">QUALITY MARKER</text>
-
-  <rect x="35" y="92" width="90" height="36" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="80" y="108" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">الصين</text>
-  <text x="80" y="122" fill="#475569" font-size="9.5" text-anchor="middle">سعر وتنافسية</text>
-
-  <rect x="135" y="92" width="90" height="36" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="180" y="108" fill="#059669" font-size="11" font-weight="bold" text-anchor="middle">سوريا</text>
-  <text x="180" y="122" fill="#475569" font-size="9.5" text-anchor="middle">طموح وتطوير</text>
-
-  <rect x="235" y="92" width="90" height="36" rx="8" fill="#1e3a8a"/>
-  <text x="280" y="108" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">اليابان</text>
-  <text x="280" y="122" fill="#ffffff" font-size="9.5" text-anchor="middle">ريادة الجودة</text>
-</svg>
+VIS_MARKER_COMPARE = """
+<div class="vis-box vis-blue">
+  <div class="vis-title">مقارنة مستوى الجودة والتنافسية</div>
+  <div class="marker-pen">
+    <div class="pen-cap"></div>
+    <div class="pen-body">QUALITY MARKER</div>
+    <div class="pen-tip"></div>
+  </div>
+  <div class="vis-row-3">
+    <div class="mini-pill pill-red">
+      <strong>الصين</strong>
+      <span>سعر وتنافسية</span>
+    </div>
+    <div class="mini-pill pill-green">
+      <strong>سوريا</strong>
+      <span>طموح وتطوير</span>
+    </div>
+    <div class="mini-pill pill-navy">
+      <strong>اليابان</strong>
+      <span>ريادة الجودة</span>
+    </div>
+  </div>
+</div>
 """
 
-SVG_ISHIKAWA_BIO = """
-<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:340px;height:auto;">
-  <rect x="4" y="4" width="352" height="142" rx="14" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
-  <line x1="30" y1="82" x2="330" y2="82" stroke="#d97706" stroke-width="3" stroke-dasharray="4 3"/>
-  <circle cx="55" cy="82" r="10" fill="#b45309"/>
-  <text x="55" y="62" fill="#92400e" font-size="11" font-weight="bold" text-anchor="middle">1915</text>
-  <text x="55" y="108" fill="#451a03" font-size="9.5" text-anchor="middle">الميلاد</text>
-  <text x="55" y="121" fill="#78350f" font-size="8.5" text-anchor="middle">طوكيو</text>
-
-  <circle cx="145" cy="82" r="10" fill="#d97706"/>
-  <text x="145" y="62" fill="#92400e" font-size="11" font-weight="bold" text-anchor="middle">1939</text>
-  <text x="145" y="108" fill="#451a03" font-size="9.5" text-anchor="middle">جامعة طوكيو</text>
-  <text x="145" y="121" fill="#78350f" font-size="8.5" text-anchor="middle">كيمياء وبحرية</text>
-
-  <circle cx="235" cy="82" r="10" fill="#f59e0b"/>
-  <text x="235" y="62" fill="#92400e" font-size="11" font-weight="bold" text-anchor="middle">1947</text>
-  <text x="235" y="108" fill="#451a03" font-size="9.5" text-anchor="middle">أستاذ واتحاد</text>
-  <text x="235" y="121" fill="#78350f" font-size="8.5" text-anchor="middle">JUSE</text>
-
-  <circle cx="310" cy="82" r="10" fill="#78350f"/>
-  <text x="310" y="62" fill="#92400e" font-size="11" font-weight="bold" text-anchor="middle">1989</text>
-  <text x="310" y="108" fill="#451a03" font-size="9.5" text-anchor="middle">إرث عالمي</text>
-  <text x="310" y="121" fill="#78350f" font-size="8.5" text-anchor="middle">خالد</text>
-  <text x="180" y="28" fill="#92400e" font-size="12" font-weight="bold" text-anchor="middle">مسيرة كاورو إيشيكاوا العلمية والعملية</text>
-</svg>
+VIS_ISHIKAWA_BIO = """
+<div class="vis-box vis-amber">
+  <div class="vis-title">مسيرة كاورو إيشيكاوا العلمية والعملية</div>
+  <div class="timeline-grid">
+    <div class="t-node">
+      <span class="t-year">1915</span>
+      <span class="t-dot"></span>
+      <strong>الميلاد</strong>
+      <small>طوكيو</small>
+    </div>
+    <div class="t-node">
+      <span class="t-year">1939</span>
+      <span class="t-dot"></span>
+      <strong>جامعة طوكيو</strong>
+      <small>كيمياء وبحرية</small>
+    </div>
+    <div class="t-node">
+      <span class="t-year">1947</span>
+      <span class="t-dot"></span>
+      <strong>أستاذ واتحاد</strong>
+      <small>JUSE</small>
+    </div>
+    <div class="t-node">
+      <span class="t-year">1989</span>
+      <span class="t-dot"></span>
+      <strong>إرث عالمي</strong>
+      <small>خالد</small>
+    </div>
+  </div>
+</div>
 """
 
-SVG_CWQC_CUSTOMER = """
-<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:340px;height:auto;">
-  <rect x="4" y="4" width="352" height="142" rx="14" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
-  <text x="180" y="26" fill="#065f46" font-size="11.5" font-weight="bold" text-anchor="middle">سلسلة العميل الداخلي (CWQC)</text>
-  <rect x="245" y="48" width="95" height="52" rx="10" fill="#047857"/>
-  <text x="292" y="70" fill="#ffffff" font-size="10.5" font-weight="bold" text-anchor="middle">الإدارة والتصميم</text>
-  <text x="292" y="86" fill="#a7f3d0" font-size="9" text-anchor="middle">مورّد داخلي</text>
-
-  <path d="M 240 74 L 218 74" stroke="#059669" stroke-width="3"/>
-  <polygon points="222,68 210,74 222,80" fill="#059669"/>
-
-  <rect x="115" y="48" width="95" height="52" rx="10" fill="#059669"/>
-  <text x="162" y="70" fill="#ffffff" font-size="10.5" font-weight="bold" text-anchor="middle">خط الإنتاج</text>
-  <text x="162" y="86" fill="#a7f3d0" font-size="9" text-anchor="middle">عميل ومورّد</text>
-
-  <polygon points="112,68 100,74 112,80" fill="#059669"/>
-
-  <rect x="18" y="48" width="82" height="52" rx="10" fill="#10b981"/>
-  <text x="59" y="70" fill="#ffffff" font-size="10.5" font-weight="bold" text-anchor="middle">العميل النهائي</text>
-  <text x="59" y="86" fill="#ecfdf5" font-size="9" text-anchor="middle">رضا وثقة</text>
-  <text x="180" y="126" fill="#064e3b" font-size="10" font-weight="bold" text-anchor="middle">«العملية التالية هي عميلك — لا تمرر أي خطأ»</text>
-</svg>
+VIS_CWQC_CUSTOMER = """
+<div class="vis-box vis-emerald">
+  <div class="vis-title">سلسلة العميل الداخلي (CWQC)</div>
+  <div class="flow-steps">
+    <div class="f-step step-1">
+      <strong>الإدارة والتصميم</strong>
+      <span>مورّد داخلي</span>
+    </div>
+    <div class="f-arrow">⬅</div>
+    <div class="f-step step-2">
+      <strong>خط الإنتاج</strong>
+      <span>عميل ومورّد</span>
+    </div>
+    <div class="f-arrow">⬅</div>
+    <div class="f-step step-3">
+      <strong>العميل النهائي</strong>
+      <span>رضا وثقة</span>
+    </div>
+  </div>
+  <div class="vis-caption">«العملية التالية هي عميلك — لا تمرر أي خطأ»</div>
+</div>
 """
 
-SVG_LOCAL_CASE = """
-<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:340px;height:auto;">
-  <rect x="4" y="4" width="352" height="142" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="180" y="26" fill="#1e293b" font-size="11.5" font-weight="bold" text-anchor="middle">تطبيق الجودة محلياً وتحديات السوق</text>
-  <rect x="235" y="48" width="85" height="65" rx="10" fill="#334155"/>
-  <rect x="260" y="38" width="35" height="12" rx="4" fill="none" stroke="#334155" stroke-width="3"/>
-  <line x1="255" y1="48" x2="255" y2="113" stroke="#64748b" stroke-width="2"/>
-  <line x1="300" y1="48" x2="300" y2="113" stroke="#64748b" stroke-width="2"/>
-  <text x="277" y="84" fill="#f8fafc" font-size="10" font-weight="bold" text-anchor="middle">إنتاج محلي</text>
-  <text x="277" y="98" fill="#cbd5e1" font-size="8.5" text-anchor="middle">متانة وابتكار</text>
-
-  <rect x="25" y="45" width="190" height="32" rx="7" fill="#dcfce7" stroke="#86efac"/>
-  <text x="120" y="65" fill="#166534" font-size="10" font-weight="bold" text-anchor="middle">✓ رقابة داخلية ومنافسة بالمتانة</text>
-  <rect x="25" y="85" width="190" height="32" rx="7" fill="#fee2e2" stroke="#fca5a5"/>
-  <text x="120" y="105" fill="#991b1b" font-size="10" font-weight="bold" text-anchor="middle">! الحاجة لحماية عادلة ومنع الإغراق</text>
-</svg>
+VIS_LOCAL_CASE = """
+<div class="vis-box vis-slate">
+  <div class="vis-title">تطبيق الجودة محلياً وتحديات السوق</div>
+  <div class="local-split">
+    <div class="suitcase-card">
+      <div class="suitcase-handle"></div>
+      <div class="suitcase-body">
+        <strong>إنتاج محلي</strong>
+        <span>متانة وابتكار</span>
+      </div>
+    </div>
+    <div class="local-badges">
+      <div class="badge-ok">✓ رقابة داخلية ومنافسة بالمتانة</div>
+      <div class="badge-warn">! الحاجة لحماية عادلة ومنع الإغراق</div>
+    </div>
+  </div>
+</div>
 """
 
-SVG_FISHBONE = """
-<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:620px;height:auto;margin:10px auto;display:block;">
-  <rect x="4" y="4" width="632" height="232" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="320" y="26" fill="#0f172a" font-size="13" font-weight="bold" text-anchor="middle">مخطط إيشيكاوا (عظمة السمكة / السبب والأثر — Fishbone Diagram)</text>
-  <line x1="145" y1="125" x2="575" y2="125" stroke="#1e3a8a" stroke-width="4"/>
-  <polygon points="575,125 608,95 608,155" fill="#3b82f6"/>
-  <path d="M 145 80 Q 45 80 35 125 Q 45 170 145 170 Z" fill="#dc2626"/>
-  <text x="95" y="121" fill="#ffffff" font-size="11.5" font-weight="bold" text-anchor="middle">المشكلة</text>
-  <text x="95" y="137" fill="#fee2e2" font-size="9.5" text-anchor="middle">(الأثر / الخلل)</text>
+VIS_FISHBONE = """
+<div class="fishbone-wrapper">
+  <div class="fb-header">مخطط إيشيكاوا (عظمة السمكة / السبب والأثر — Fishbone Diagram)</div>
+  <div class="fb-diagram" dir="rtl">
+    <!-- ذيل السمكة (يمين) -->
+    <div class="fb-tail">الأسباب<br>المحتملة</div>
 
-  <line x1="215" y1="125" x2="265" y2="55" stroke="#2563eb" stroke-width="2.5"/>
-  <rect x="225" y="38" width="80" height="22" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
-  <text x="265" y="53" fill="#1e40af" font-size="10.5" font-weight="bold" text-anchor="middle">الأفراد</text>
-  <line x1="235" y1="97" x2="205" y2="97" stroke="#64748b" stroke-width="1.5"/>
-  <text x="198" y="94" fill="#475569" font-size="8.5" text-anchor="end">التدريب</text>
+    <!-- جسم المخطط -->
+    <div class="fb-body">
+      <!-- العظام العلوية -->
+      <div class="fb-bones-row fb-top-bones">
+        <div class="fb-bone">
+          <div class="bone-label bone-blue">الأساليب</div>
+          <div class="bone-sub">• الإجراءات والمعايير</div>
+        </div>
+        <div class="fb-bone">
+          <div class="bone-label bone-blue">الآلات</div>
+          <div class="bone-sub">• الصيانة والكفاءة</div>
+        </div>
+        <div class="fb-bone">
+          <div class="bone-label bone-blue">الأفراد</div>
+          <div class="bone-sub">• التدريب والمهارة</div>
+        </div>
+      </div>
 
-  <line x1="345" y1="125" x2="395" y2="55" stroke="#2563eb" stroke-width="2.5"/>
-  <rect x="355" y="38" width="80" height="22" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
-  <text x="395" y="53" fill="#1e40af" font-size="10.5" font-weight="bold" text-anchor="middle">الآلات</text>
-  <line x1="365" y1="97" x2="335" y2="97" stroke="#64748b" stroke-width="1.5"/>
-  <text x="328" y="94" fill="#475569" font-size="8.5" text-anchor="end">الصيانة</text>
+      <!-- العمود الفقري -->
+      <div class="fb-spine">
+        <span class="spine-text">العمود الفقري (تحليل السبب الجذري بسؤال: لماذا؟)</span>
+        <span class="spine-arrow">◀</span>
+      </div>
 
-  <line x1="475" y1="125" x2="525" y2="55" stroke="#2563eb" stroke-width="2.5"/>
-  <rect x="485" y="38" width="80" height="22" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
-  <text x="525" y="53" fill="#1e40af" font-size="10.5" font-weight="bold" text-anchor="middle">الأساليب</text>
-  <line x1="495" y1="97" x2="465" y2="97" stroke="#64748b" stroke-width="1.5"/>
-  <text x="458" y="94" fill="#475569" font-size="8.5" text-anchor="end">الإجراءات</text>
+      <!-- العظام السفلية -->
+      <div class="fb-bones-row fb-bottom-bones">
+        <div class="fb-bone">
+          <div class="bone-sub">• ظروف مكان العمل</div>
+          <div class="bone-label bone-teal">البيئة</div>
+        </div>
+        <div class="fb-bone">
+          <div class="bone-sub">• دقة الفحص والمعايرة</div>
+          <div class="bone-label bone-teal">القياس</div>
+        </div>
+        <div class="fb-bone">
+          <div class="bone-sub">• جودة المواد الخام</div>
+          <div class="bone-label bone-teal">المواد</div>
+        </div>
+      </div>
+    </div>
 
-  <line x1="215" y1="125" x2="265" y2="195" stroke="#0d9488" stroke-width="2.5"/>
-  <rect x="225" y="192" width="80" height="22" rx="6" fill="#ccfbf1" stroke="#14b8a6"/>
-  <text x="265" y="207" fill="#115e59" font-size="10.5" font-weight="bold" text-anchor="middle">المواد</text>
-  <line x1="235" y1="153" x2="205" y2="153" stroke="#64748b" stroke-width="1.5"/>
-  <text x="198" y="150" fill="#475569" font-size="8.5" text-anchor="end">الخامات</text>
-
-  <line x1="345" y1="125" x2="395" y2="195" stroke="#0d9488" stroke-width="2.5"/>
-  <rect x="355" y="192" width="80" height="22" rx="6" fill="#ccfbf1" stroke="#14b8a6"/>
-  <text x="395" y="207" fill="#115e59" font-size="10.5" font-weight="bold" text-anchor="middle">القياس</text>
-  <line x1="365" y1="153" x2="335" y2="153" stroke="#64748b" stroke-width="1.5"/>
-  <text x="328" y="150" fill="#475569" font-size="8.5" text-anchor="end">المعايرة</text>
-
-  <line x1="475" y1="125" x2="525" y2="195" stroke="#0d9488" stroke-width="2.5"/>
-  <rect x="485" y="192" width="80" height="22" rx="6" fill="#ccfbf1" stroke="#14b8a6"/>
-  <text x="525" y="207" fill="#115e59" font-size="10.5" font-weight="bold" text-anchor="middle">البيئة</text>
-  <line x1="495" y1="153" x2="465" y2="153" stroke="#64748b" stroke-width="1.5"/>
-  <text x="458" y="150" fill="#475569" font-size="8.5" text-anchor="end">ظروف العمل</text>
-</svg>
+    <!-- رأس السمكة (يسار - المشكلة) -->
+    <div class="fb-head">
+      <strong>المشكلة</strong>
+      <span>(الأثر / الخلل)</span>
+    </div>
+  </div>
+</div>
 """
 
-SVG_SEVEN_TOOLS = """
-<svg viewBox="0 0 640 130" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:620px;height:auto;margin:8px auto;display:block;">
-  <rect x="4" y="4" width="632" height="122" rx="14" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.5"/>
-  <text x="320" y="25" fill="#312e81" font-size="12" font-weight="bold" text-anchor="middle">أدوات الجودة السبع البسيطة (تحل 95% من مشكلات الجودة)</text>
-  <g font-size="9.5" font-weight="bold" text-anchor="middle">
-    <rect x="542" y="40" width="82" height="72" rx="8" fill="#4338ca"/>
-    <text x="583" y="68" fill="#ffffff">1. عظمة</text>
-    <text x="583" y="84" fill="#c7d2fe">السمكة</text>
-
-    <rect x="454" y="40" width="82" height="72" rx="8" fill="#4f46e5"/>
-    <text x="495" y="68" fill="#ffffff">2. قوائم</text>
-    <text x="495" y="84" fill="#c7d2fe">التحقق</text>
-
-    <rect x="366" y="40" width="82" height="72" rx="8" fill="#6366f1"/>
-    <text x="407" y="68" fill="#ffffff">3. مخطط</text>
-    <text x="407" y="84" fill="#e0e7ff">باريتو 80/20</text>
-
-    <rect x="278" y="40" width="82" height="72" rx="8" fill="#4338ca"/>
-    <text x="319" y="68" fill="#ffffff">4. المدرج</text>
-    <text x="319" y="84" fill="#c7d2fe">التكراري</text>
-
-    <rect x="190" y="40" width="82" height="72" rx="8" fill="#4f46e5"/>
-    <text x="231" y="68" fill="#ffffff">5. مخطط</text>
-    <text x="231" y="84" fill="#c7d2fe">التحكم</text>
-
-    <rect x="102" y="40" width="82" height="72" rx="8" fill="#6366f1"/>
-    <text x="143" y="68" fill="#ffffff">6. مخطط</text>
-    <text x="143" y="84" fill="#e0e7ff">التشتت</text>
-
-    <rect x="14" y="40" width="82" height="72" rx="8" fill="#4338ca"/>
-    <text x="55" y="68" fill="#ffffff">7. مخطط</text>
-    <text x="55" y="84" fill="#c7d2fe">التدفق</text>
-  </g>
-</svg>
+VIS_SEVEN_TOOLS = """
+<div class="seven-bar">
+  <div class="seven-bar-title">أدوات الجودة السبع البسيطة (تحل 95% من مشكلات الجودة دون إحصاء معقد)</div>
+  <div class="seven-pills">
+    <div class="s-pill">1. عظمة السمكة</div>
+    <div class="s-pill">2. قوائم التحقق</div>
+    <div class="s-pill">3. باريتو 80/20</div>
+    <div class="s-pill">4. المدرج التكراري</div>
+    <div class="s-pill">5. مخطط التحكم</div>
+    <div class="s-pill">6. مخطط التشتت</div>
+    <div class="s-pill">7. مخطط التدفق</div>
+  </div>
+</div>
 """
 
-SVG_AWARDS_LEGACY = """
-<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:340px;height:auto;">
-  <rect x="4" y="4" width="352" height="142" rx="14" fill="#fdf4ff" stroke="#f0abfc" stroke-width="1.5"/>
-  <text x="180" y="26" fill="#701a75" font-size="11.5" font-weight="bold" text-anchor="middle">أوسمة عالمية وأثر إداري مستمر</text>
-  <circle cx="285" cy="78" r="26" fill="#f59e0b" stroke="#b45309" stroke-width="2.5"/>
-  <polygon points="275,102 268,132 285,122 302,132 295,102" fill="#dc2626"/>
-  <text x="285" y="82" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">JUSE</text>
-
-  <rect x="22" y="42" width="215" height="26" rx="6" fill="#fae8ff" stroke="#e879f9"/>
-  <text x="130" y="59" fill="#86198f" font-size="9.5" font-weight="bold" text-anchor="middle">TQM &amp; ISO 9001 (الجودة الشاملة)</text>
-
-  <rect x="22" y="75" width="215" height="26" rx="6" fill="#fae8ff" stroke="#e879f9"/>
-  <text x="130" y="92" fill="#86198f" font-size="9.5" font-weight="bold" text-anchor="middle">Lean &amp; Six Sigma (تقليل الهدر)</text>
-
-  <rect x="22" y="108" width="215" height="26" rx="6" fill="#fae8ff" stroke="#e879f9"/>
-  <text x="130" y="125" fill="#86198f" font-size="9.5" font-weight="bold" text-anchor="middle">القيادة التشاركية وإدارة المخاطر</text>
-</svg>
+VIS_AWARDS_LEGACY = """
+<div class="vis-box vis-purple">
+  <div class="vis-title">أوسمة عالمية وأثر إداري مستمر</div>
+  <div class="awards-vis-layout">
+    <div class="medal-badge">
+      <div class="medal-circle">JUSE<br><small>ASQ</small></div>
+      <div class="medal-ribbon"></div>
+    </div>
+    <div class="pillars-col">
+      <div class="pillar-item">TQM &amp; ISO 9001 (الجودة الشاملة)</div>
+      <div class="pillar-item">Lean &amp; Six Sigma (تقليل الهدر)</div>
+      <div class="pillar-item">القيادة التشاركية وإدارة المخاطر</div>
+    </div>
+  </div>
+</div>
 """
 
 HTML_CONTENT = f"""<!DOCTYPE html>
@@ -223,7 +210,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
   <style>
     @page {{
       size: A4;
-      margin: 14mm 14mm 16mm 14mm;
+      margin: 13mm 13mm 15mm 13mm;
       @bottom-center {{
         content: "عرض إدارة الجودة — كاورو إيشيكاوا (Kaoru Ishikawa) | صفحة " counter(page) " من " counter(pages);
         font-family: 'Cairo', 'Noto Sans Arabic', sans-serif;
@@ -239,11 +226,11 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     }}
 
     body {{
-      font-family: 'Cairo', 'Noto Sans Arabic', 'Amiri', Tahoma, sans-serif;
+      font-family: 'Cairo', 'Noto Sans Arabic', Tahoma, sans-serif;
       background-color: #f1f5f9;
       color: #1e293b;
-      line-height: 1.75;
-      font-size: 11pt;
+      line-height: 1.72;
+      font-size: 10.8pt;
       direction: rtl;
     }}
 
@@ -251,7 +238,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
       max-width: 960px;
       margin: 0 auto;
       background: #ffffff;
-      padding: 28px 34px;
+      padding: 26px 32px;
       border-radius: 16px;
       box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
     }}
@@ -261,15 +248,15 @@ HTML_CONTENT = f"""<!DOCTYPE html>
       .container {{ box-shadow: none; padding: 0; max-width: 100%; }}
       .no-print {{ display: none !important; }}
       .page-break {{ page-break-before: always; }}
-      .card, .quote-box, .tools-grid {{ break-inside: avoid; }}
+      .card, .quote-box, .tools-grid, .fishbone-wrapper, .seven-bar {{ break-inside: avoid; }}
     }}
 
     .hero {{
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
       color: #ffffff;
-      padding: 28px 30px;
+      padding: 24px 28px;
       border-radius: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }}
 
     .hero-badge {{
@@ -277,24 +264,24 @@ HTML_CONTENT = f"""<!DOCTYPE html>
       background: rgba(251, 191, 36, 0.2);
       border: 1px solid #fbbf24;
       color: #fde68a;
-      padding: 4px 14px;
+      padding: 3px 14px;
       border-radius: 999px;
       font-size: 9.5pt;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }}
 
     .hero h1 {{
-      font-size: 21pt;
+      font-size: 20pt;
       font-weight: 800;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       line-height: 1.35;
     }}
 
     .hero p {{
-      font-size: 11pt;
+      font-size: 10.5pt;
       color: #dbeafe;
-      max-width: 720px;
+      margin: 0;
     }}
 
     .web-toolbar {{
@@ -304,7 +291,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
       background: #e2e8f0;
       padding: 10px 18px;
       border-radius: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }}
 
     .btn-print {{
@@ -325,9 +312,9 @@ HTML_CONTENT = f"""<!DOCTYPE html>
       gap: 12px;
       background: #eff6ff;
       border-right: 6px solid #1d4ed8;
-      padding: 12px 18px;
+      padding: 10px 16px;
       border-radius: 10px;
-      margin: 22px 0 16px 0;
+      margin: 16px 0 14px 0;
     }}
 
     .speaker-header.partner {{
@@ -348,7 +335,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     .speaker-header.partner .speaker-tag {{ background: #059669; }}
 
     .speaker-title {{
-      font-size: 13pt;
+      font-size: 12.5pt;
       font-weight: 800;
       color: #0f172a;
     }}
@@ -357,23 +344,23 @@ HTML_CONTENT = f"""<!DOCTYPE html>
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 14px;
-      padding: 18px 20px;
-      margin-bottom: 18px;
+      padding: 16px 18px;
+      margin-bottom: 15px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
     }}
 
     .card-grid {{
       display: flex;
-      gap: 20px;
+      gap: 18px;
       align-items: center;
       justify-content: space-between;
     }}
 
-    .card-text {{ flex: 1.4; }}
-    .card-visual {{ flex: 1; text-align: center; }}
+    .card-text {{ flex: 1.45; }}
+    .card-visual {{ flex: 1; min-width: 260px; }}
 
     h2.sec-title {{
-      font-size: 12.5pt;
+      font-size: 12pt;
       font-weight: 800;
       color: #1e3a8a;
       margin-bottom: 8px;
@@ -381,67 +368,391 @@ HTML_CONTENT = f"""<!DOCTYPE html>
 
     .partner-sec h2.sec-title {{ color: #065f46; }}
 
-    p {{ margin-bottom: 10px; text-align: justify; }}
+    p {{ margin-bottom: 8px; text-align: justify; }}
 
     .discussion-pill {{
       background: #fef3c7;
       border: 1px dashed #d97706;
       color: #92400e;
-      padding: 8px 14px;
-      border-radius: 10px;
+      padding: 7px 12px;
+      border-radius: 9px;
       font-weight: 700;
-      font-size: 10pt;
+      font-size: 9.5pt;
       margin: 8px 0;
     }}
 
     .quote-box {{
       background: linear-gradient(to left, #ecfdf5, #f8fafc);
       border-right: 4px solid #10b981;
-      padding: 12px 16px;
+      padding: 10px 14px;
       border-radius: 8px;
       font-weight: 700;
       color: #064e3b;
+      margin: 8px 0;
+      font-size: 10pt;
+    }}
+
+    /* ================= Visual Boxes (Pure HTML/CSS RTL) ================= */
+    .vis-box {{
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }}
+    .vis-title {{
+      font-size: 10pt;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }}
+    .vis-blue {{ background: #eff6ff; border: 1.5px solid #93c5fd; color: #1e3a8a; }}
+    .vis-amber {{ background: #fffbeb; border: 1.5px solid #fcd34d; color: #92400e; }}
+    .vis-emerald {{ background: #ecfdf5; border: 1.5px solid #6ee7b7; color: #065f46; }}
+    .vis-slate {{ background: #f8fafc; border: 1.5px solid #cbd5e1; color: #1e293b; }}
+    .vis-purple {{ background: #fdf4ff; border: 1.5px solid #f0abfc; color: #701a75; }}
+
+    /* Marker Visual */
+    .marker-pen {{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px auto 12px auto;
+      direction: ltr;
+    }}
+    .pen-cap {{ width: 16px; height: 22px; background: #60a5fa; border-radius: 4px 0 0 4px; }}
+    .pen-body {{
+      background: #1e3a8a;
+      color: #fff;
+      font-size: 9pt;
+      font-weight: 800;
+      padding: 3px 16px;
+      letter-spacing: 0.5px;
+    }}
+    .pen-tip {{
+      width: 0; height: 0;
+      border-top: 9px solid transparent;
+      border-bottom: 9px solid transparent;
+      border-left: 16px solid #2563eb;
+    }}
+    .vis-row-3 {{
+      display: flex;
+      gap: 6px;
+      justify-content: space-between;
+    }}
+    .mini-pill {{
+      flex: 1;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 4px;
+      font-size: 8.8pt;
+    }}
+    .mini-pill strong {{ display: block; font-size: 9.5pt; }}
+    .pill-red strong {{ color: #dc2626; }}
+    .pill-green strong {{ color: #059669; }}
+    .pill-navy {{ background: #1e3a8a; color: #fff; border-color: #1e3a8a; }}
+    .pill-navy strong {{ color: #fbbf24; }}
+
+    /* Timeline Visual */
+    .timeline-grid {{
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+      position: relative;
+      padding-top: 4px;
+    }}
+    .t-node {{
+      flex: 1;
+      background: #ffffff;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 6px 3px;
+    }}
+    .t-year {{
+      display: block;
+      font-weight: 800;
+      color: #b45309;
+      font-size: 9.5pt;
+    }}
+    .t-dot {{
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      background: #d97706;
+      border-radius: 50%;
+      margin: 3px 0;
+    }}
+    .t-node strong {{ display: block; font-size: 8.8pt; color: #451a03; }}
+    .t-node small {{ display: block; font-size: 8pt; color: #78350f; }}
+
+    /* CWQC Flow Visual */
+    .flow-steps {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin: 8px 0;
+    }}
+    .f-step {{
+      flex: 1;
+      color: #fff;
+      border-radius: 9px;
+      padding: 8px 4px;
+      font-size: 8.5pt;
+    }}
+    .f-step strong {{ display: block; font-size: 9pt; }}
+    .step-1 {{ background: #047857; }}
+    .step-2 {{ background: #059669; }}
+    .step-3 {{ background: #10b981; }}
+    .f-arrow {{ font-weight: 800; color: #047857; font-size: 12pt; }}
+    .vis-caption {{ font-size: 8.8pt; font-weight: 700; color: #064e3b; margin-top: 6px; }}
+
+    /* Local Case Visual */
+    .local-split {{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }}
+    .suitcase-card {{
+      width: 90px;
+      text-align: center;
+    }}
+    .suitcase-handle {{
+      width: 32px;
+      height: 8px;
+      border: 3px solid #334155;
+      border-bottom: none;
+      border-radius: 5px 5px 0 0;
+      margin: 0 auto;
+    }}
+    .suitcase-body {{
+      background: #334155;
+      color: #fff;
+      border-radius: 9px;
+      padding: 10px 6px;
+      font-size: 8.5pt;
+    }}
+    .suitcase-body strong {{ display: block; font-size: 9.2pt; }}
+    .local-badges {{
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }}
+    .badge-ok {{
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #166534;
+      padding: 6px 8px;
+      border-radius: 7px;
+      font-size: 8.8pt;
+      font-weight: 700;
+    }}
+    .badge-warn {{
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      padding: 6px 8px;
+      border-radius: 7px;
+      font-size: 8.8pt;
+      font-weight: 700;
+    }}
+
+    /* Fishbone HTML/CSS Diagram */
+    .fishbone-wrapper {{
+      background: #f8fafc;
+      border: 1.5px solid #94a3b8;
+      border-radius: 14px;
+      padding: 14px;
+      margin: 12px 0;
+    }}
+    .fb-header {{
+      text-align: center;
+      font-weight: 800;
+      color: #0f172a;
+      font-size: 11pt;
+      margin-bottom: 12px;
+    }}
+    .fb-diagram {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }}
+    .fb-tail {{
+      background: #3b82f6;
+      color: #fff;
+      font-weight: 800;
+      font-size: 9pt;
+      padding: 14px 10px;
+      border-radius: 10px;
+      text-align: center;
+      min-width: 68px;
+    }}
+    .fb-body {{
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }}
+    .fb-bones-row {{
+      display: flex;
+      justify-content: space-around;
+      gap: 8px;
+    }}
+    .fb-bone {{
+      flex: 1;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 6px 8px;
+      text-align: center;
+    }}
+    .bone-label {{
+      font-weight: 800;
+      font-size: 9.5pt;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 3px;
+    }}
+    .fb-bottom-bones .bone-label {{ margin-bottom: 0; margin-top: 3px; }}
+    .bone-blue {{ background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }}
+    .bone-teal {{ background: #ccfbf1; color: #115e59; border: 1px solid #5eead4; }}
+    .bone-sub {{ font-size: 8.5pt; color: #475569; font-weight: 600; }}
+    .fb-spine {{
+      background: #1e3a8a;
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 9pt;
+      font-weight: 700;
+    }}
+    .fb-head {{
+      background: #dc2626;
+      color: #ffffff;
+      padding: 16px 14px;
+      border-radius: 28px 10px 10px 28px;
+      text-align: center;
+      min-width: 96px;
+    }}
+    .fb-head strong {{ display: block; font-size: 11pt; }}
+    .fb-head span {{ font-size: 8.5pt; color: #fee2e2; }}
+
+    /* 7 Tools Strip & Grid */
+    .seven-bar {{
+      background: #eef2ff;
+      border: 1.5px solid #a5b4fc;
+      border-radius: 12px;
+      padding: 12px;
       margin: 10px 0;
+      text-align: center;
+    }}
+    .seven-bar-title {{
+      font-weight: 800;
+      color: #312e81;
+      font-size: 10.5pt;
+      margin-bottom: 8px;
+    }}
+    .seven-pills {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+    }}
+    .s-pill {{
+      background: #4338ca;
+      color: #ffffff;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 8.8pt;
+      font-weight: 700;
     }}
 
     .tools-grid {{
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 12px;
+      gap: 9px;
+      margin-top: 10px;
     }}
 
     .tool-item {{
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-right: 4px solid #4f46e5;
-      border-radius: 10px;
-      padding: 10px 14px;
+      border-radius: 9px;
+      padding: 8px 12px;
     }}
 
     .tool-item strong {{
       color: #312e81;
       display: block;
-      margin-bottom: 3px;
-      font-size: 10.5pt;
+      margin-bottom: 2px;
+      font-size: 10pt;
     }}
 
-    .tool-item span {{ font-size: 9.8pt; color: #334155; }}
+    .tool-item span {{ font-size: 9.3pt; color: #334155; }}
 
-    .awards-list {{ list-style: none; margin-top: 8px; }}
+    /* Awards Visual */
+    .awards-vis-layout {{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }}
+    .medal-badge {{ width: 64px; text-align: center; }}
+    .medal-circle {{
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #f59e0b;
+      border: 3px solid #b45309;
+      color: #fff;
+      font-weight: 800;
+      font-size: 9.5pt;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      line-height: 1.1;
+    }}
+    .medal-ribbon {{
+      width: 24px;
+      height: 16px;
+      background: #dc2626;
+      margin: -2px auto 0 auto;
+      border-radius: 0 0 4px 4px;
+    }}
+    .pillars-col {{
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }}
+    .pillar-item {{
+      background: #fae8ff;
+      border: 1px solid #e879f9;
+      color: #86198f;
+      padding: 5px 8px;
+      border-radius: 7px;
+      font-size: 8.6pt;
+      font-weight: 700;
+    }}
+
+    .awards-list {{ list-style: none; margin-top: 6px; }}
     .awards-list li {{
       padding: 6px 12px;
       background: #fdf4ff;
       border-right: 3px solid #c026d3;
       border-radius: 6px;
       margin-bottom: 6px;
-      font-size: 10pt;
+      font-size: 9.8pt;
     }}
 
     .footer-note {{
       text-align: center;
-      margin-top: 22px;
-      padding: 14px;
+      margin-top: 18px;
+      padding: 12px;
       background: #0f172a;
       color: #f8fafc;
       border-radius: 12px;
@@ -476,7 +787,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
           <div class="discussion-pill">⏱ وقفة نقاش مع الطلاب (دقيقة واحدة): مقارنة الصناعة المحلية والصينية واليابانية</div>
           <p>ممكن فعلاً نعمل وننافس الصين إذا اشتغلنا على حالنا، بس السؤال الجوهري بموضوع اليوم: هل بنحسن نتحدى اليابان بصناعة الأقلام أو نصل لمستواهم؟ والجواب غالباً لأ، لأن اليابان سابقة بسنوات طويلة بالمنهجية الصناعية، وقد يكون عنا فرصة ننافس بأسعار أو حلول معينة، بس المنافسة مع اليابان بالجودة والانضباط المؤسسي صعبة جداً. برأيكم شو السبب؟</p>
         </div>
-        <div class="card-visual">{SVG_MARKER_COMPARE}</div>
+        <div class="card-visual">{VIS_MARKER_COMPARE}</div>
       </div>
     </div>
 
@@ -488,7 +799,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
           <p>إيتشيرو إيشيكاوا كان من أبرز قادة القطاع الصناعي والهندسي في اليابان وأول رئيس لاتحاد العلماء والمهندسين اليابانيين (<strong>JUSE</strong>). وابنه كاورو إيشيكاوا وُلد عام <strong>1915</strong>، وتخرج من جامعة طوكيو عام <strong>1939</strong> في الكيمياء التطبيقية، واشتغل في شركة نيسان للوقود وخدم ضابطاً فنياً في البحرية اليابانية.</p>
           <p>من هون تكوّنت شخصيته العلمية: أولاً استفاد من بيئة والده الصناعية والاتحاد الهندسي، وثانياً من تجربته العملية والقيادية في ظروف صعبة، ففهم أن العنصر الأهم في أي مؤسسة هو <strong>العقل البشري وتطويره</strong>، مو الآلة وحدها.</p>
         </div>
-        <div class="card-visual">{SVG_ISHIKAWA_BIO}</div>
+        <div class="card-visual">{VIS_ISHIKAWA_BIO}</div>
       </div>
     </div>
 
@@ -500,7 +811,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
           <p>الفكرة ببساطة إنو الجودة ما عادت محصورة بقسم الفحص أو مهندسي الجودة، بل صارت مسؤولية كل شخص بالشركة من الإدارة العليا للخطوط الإنتاجية، وبكل مراحل المنتج.</p>
           <div class="quote-box">مبدأ العميل الداخلي (Internal Customer): «العملية التالية هي عميلك» — كل موظف أو قسم يسلّم عملاً متقناً للقسم الذي يليه لمنع تراكم الأخطاء.</div>
         </div>
-        <div class="card-visual">{SVG_CWQC_CUSTOMER}</div>
+        <div class="card-visual">{VIS_CWQC_CUSTOMER}</div>
       </div>
     </div>
 
@@ -512,7 +823,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
           <p>نعم، في تجارب محلية مثل <strong>شركة النسمة لصناعة الحقائب</strong> اللي حاولت تقدم حقائب سفر بمتانة وأسعار منافسة وتبتكر حلول تناسب السوق والظروف الصعبة، بس بنفس الوقت بنشوف إنو نجاح المصنع وإدارته الجيدة لحالهم ما بيكفوا إذا غاب الدعم والحماية العادلة للسوق، مثل دخول بضائع مستوردة أو معفاة من الرسوم بمواسم الذروة مثل موسم الحج، مما يسبب ركوداً وتضرراً للعمال حتى لو كانت الإدارة والمنتج جيدين.</p>
           <p><strong>لهون بكون خلصت كلامي، وشكراً كتير لحسن استماعكم، ورح يكمل معكم زميلي ليشرح كيف إيشيكاوا حوّل هالفلسفة لأدوات عملية وكيف بقي أثرها لليوم.</strong></p>
         </div>
-        <div class="card-visual">{SVG_LOCAL_CASE}</div>
+        <div class="card-visual">{VIS_LOCAL_CASE}</div>
       </div>
     </div>
 
@@ -527,7 +838,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
       <h2 class="sec-title">5. مخطط عظمة السمكة / مخطط إيشيكاوا (Fishbone Diagram)</h2>
       <p>يعطيكم العافية جميعاً، وشكراً لزميلي على هالمدخل الواقعي والواضح. بعد ما شفنا فلسفة كاورو إيشيكاوا (1915–1989) وكيف حوّل الجودة من مجرد فحص للمنتجات النهائية إلى ثقافة شاملة تشارك فيها كل مستويات المؤسسة، خلونا نشوف <strong>الأدوات العملية</strong> اللي ابتكرها لحتى يقدر أي شخص يطبّق هالشي.</p>
       <p>أبرز أداة ارتبطت باسمه هي <strong>مخطط عظمة السمكة أو مخطط إيشيكاوا (Cause-and-Effect Diagram)</strong>؛ وهي أداة بصرية منظمة لتحليل المشكلات وتحديد أسبابها الجذرية عبر ربط المشكلة بالأساس ووضع الأسباب المحتملة كنظام لتبسيط تحسين الجودة وحل المشكلات بشكل منهجي.</p>
-      {SVG_FISHBONE}
+      {VIS_FISHBONE}
       <p><strong>مكوّنات المخطط وخطوات بنائه:</strong> نضع المشكلة بوضوح في <strong>الرأس</strong>، ونرسم خطاً أفقياً يمثل <strong>العمود الفقري</strong>، ثم نرسم <strong>العظام الرئيسية</strong> كفروع مائلة تمثل الفئات الكبرى (الأفراد، الأساليب، الآلات، المواد، القياس، البيئة)، ثم نضيف <strong>العظام الفرعية</strong> عبر العصف الذهني وسؤال <strong>«لماذا؟»</strong> للوصول إلى الجذر الحقيقي.</p>
       <p><strong>المزايا والقيود:</strong> ينظّم العصف الذهني ويعرض كل الأسباب المحتملة في صورة واحدة ويكشف تكرار الأسباب، لكنه قد يصبح معقداً في المشكلات شديدة التشابك ولا يُظهر الوزن النسبي أو العلاقات المتبادلة بين الأسباب دون بيانات داعمة.</p>
     </div>
@@ -535,7 +846,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     <div class="card partner-sec">
       <h2 class="sec-title">6. أدوات الجودة السبع البسيطة (The 7 Basic Quality Tools)</h2>
       <p>ابتكر أو جمع إيشيكاوا سبع تقنيات رسومية بسيطة تحل نحو <strong>95%</strong> من مشكلات الجودة دون الحاجة لإحصاء معقد، لتمكين العمال العاديين من حل المشكلات بأنفسهم:</p>
-      {SVG_SEVEN_TOOLS}
+      {VIS_SEVEN_TOOLS}
       <div class="tools-grid">
         <div class="tool-item">
           <strong>1. مخطط إيشيكاوا (عظمة السمكة / السبب والأثر)</strong>
@@ -579,7 +890,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
           </ul>
           <p style="margin-top:8px;"><strong>أثره في الإدارة الحديثة:</strong> تشكّل أفكاره الأساس النظري لـ <strong>إدارة الجودة الشاملة (TQM)</strong> ومعايير <strong>ISO 9001</strong>، وتعتمد منهجيات <strong>Lean</strong> و<strong>Six Sigma</strong> يومياً على مخطط عظمة السمكة لتقليل الهدر، فضلاً عن ترسيخ القيادة التشاركية وتمكين الموظفين.</p>
         </div>
-        <div class="card-visual">{SVG_AWARDS_LEGACY}</div>
+        <div class="card-visual">{VIS_AWARDS_LEGACY}</div>
       </div>
     </div>
 
