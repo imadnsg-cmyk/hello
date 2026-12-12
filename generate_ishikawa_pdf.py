@@ -5,7 +5,6 @@
 يولّد نسختين:
 1. نسخة ويب تفاعلية وأنيقة (ishikawa_presentation.html)
 2. نسخة PDF جاهزة للطباعة والعرض (ishikawa_presentation.pdf) باستخدام WeasyPrint
-تم بناء جميع المخططات والبطاقات البصرية بتقنية HTML/CSS RTL لضمان ظهور الخط العربي بشكل سليم 100%.
 """
 
 from weasyprint import HTML
@@ -113,12 +112,8 @@ VIS_FISHBONE = """
 <div class="fishbone-wrapper">
   <div class="fb-header">مخطط إيشيكاوا (عظمة السمكة / السبب والأثر — Fishbone Diagram)</div>
   <div class="fb-diagram" dir="rtl">
-    <!-- ذيل السمكة (يمين) -->
     <div class="fb-tail">الأسباب<br>المحتملة</div>
-
-    <!-- جسم المخطط -->
     <div class="fb-body">
-      <!-- العظام العلوية -->
       <div class="fb-bones-row fb-top-bones">
         <div class="fb-bone">
           <div class="bone-label bone-blue">الأساليب</div>
@@ -133,14 +128,10 @@ VIS_FISHBONE = """
           <div class="bone-sub">• التدريب والمهارة</div>
         </div>
       </div>
-
-      <!-- العمود الفقري -->
       <div class="fb-spine">
         <span class="spine-text">العمود الفقري (تحليل السبب الجذري بسؤال: لماذا؟)</span>
         <span class="spine-arrow">◀</span>
       </div>
-
-      <!-- العظام السفلية -->
       <div class="fb-bones-row fb-bottom-bones">
         <div class="fb-bone">
           <div class="bone-sub">• ظروف مكان العمل</div>
@@ -156,8 +147,6 @@ VIS_FISHBONE = """
         </div>
       </div>
     </div>
-
-    <!-- رأس السمكة (يسار - المشكلة) -->
     <div class="fb-head">
       <strong>المشكلة</strong>
       <span>(الأثر / الخلل)</span>
@@ -203,7 +192,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>كاورو إيشيكاوا وإدارة الجودة الشاملة — عرض تقديمي متكامل</title>
+  <title>كاورو إيشيكاوا وإدارة الجودة الشاملة — حلقة بحث</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -212,9 +201,9 @@ HTML_CONTENT = f"""<!DOCTYPE html>
       size: A4;
       margin: 13mm 13mm 15mm 13mm;
       @bottom-center {{
-        content: "عرض إدارة الجودة — كاورو إيشيكاوا (Kaoru Ishikawa) | صفحة " counter(page) " من " counter(pages);
+        content: "حلقة بحث: كاورو إيشيكاوا | إشراف: د. أحمد سليم | إعداد: عماد و لؤي أحمد — صفحة " counter(page) " من " counter(pages);
         font-family: 'Cairo', 'Noto Sans Arabic', sans-serif;
-        font-size: 9pt;
+        font-size: 8.5pt;
         color: #64748b;
       }}
     }}
@@ -281,7 +270,22 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     .hero p {{
       font-size: 10.5pt;
       color: #dbeafe;
-      margin: 0;
+      margin: 0 0 14px 0;
+    }}
+
+    .meta-bar {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 12px;
+      font-size: 9.8pt;
+    }}
+
+    .meta-chip {{
+      background: rgba(255, 255, 255, 0.12);
+      padding: 5px 12px;
+      border-radius: 8px;
     }}
 
     .web-toolbar {{
@@ -392,7 +396,6 @@ HTML_CONTENT = f"""<!DOCTYPE html>
       font-size: 10pt;
     }}
 
-    /* ================= Visual Boxes (Pure HTML/CSS RTL) ================= */
     .vis-box {{
       border-radius: 14px;
       padding: 14px;
@@ -409,7 +412,6 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     .vis-slate {{ background: #f8fafc; border: 1.5px solid #cbd5e1; color: #1e293b; }}
     .vis-purple {{ background: #fdf4ff; border: 1.5px solid #f0abfc; color: #701a75; }}
 
-    /* Marker Visual */
     .marker-pen {{
       display: flex;
       align-items: center;
@@ -451,7 +453,6 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     .pill-navy {{ background: #1e3a8a; color: #fff; border-color: #1e3a8a; }}
     .pill-navy strong {{ color: #fbbf24; }}
 
-    /* Timeline Visual */
     .timeline-grid {{
       display: flex;
       justify-content: space-between;
@@ -483,7 +484,6 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     .t-node strong {{ display: block; font-size: 8.8pt; color: #451a03; }}
     .t-node small {{ display: block; font-size: 8pt; color: #78350f; }}
 
-    /* CWQC Flow Visual */
     .flow-steps {{
       display: flex;
       align-items: center;
@@ -505,7 +505,6 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     .f-arrow {{ font-weight: 800; color: #047857; font-size: 12pt; }}
     .vis-caption {{ font-size: 8.8pt; font-weight: 700; color: #064e3b; margin-top: 6px; }}
 
-    /* Local Case Visual */
     .local-split {{
       display: flex;
       align-items: center;
@@ -556,7 +555,6 @@ HTML_CONTENT = f"""<!DOCTYPE html>
       font-weight: 700;
     }}
 
-    /* Fishbone HTML/CSS Diagram */
     .fishbone-wrapper {{
       background: #f8fafc;
       border: 1.5px solid #94a3b8;
@@ -639,7 +637,6 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     .fb-head strong {{ display: block; font-size: 11pt; }}
     .fb-head span {{ font-size: 8.5pt; color: #fee2e2; }}
 
-    /* 7 Tools Strip & Grid */
     .seven-bar {{
       background: #eef2ff;
       border: 1.5px solid #a5b4fc;
@@ -693,7 +690,6 @@ HTML_CONTENT = f"""<!DOCTYPE html>
 
     .tool-item span {{ font-size: 9.3pt; color: #334155; }}
 
-    /* Awards Visual */
     .awards-vis-layout {{
       display: flex;
       align-items: center;
@@ -768,13 +764,17 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     </div>
 
     <div class="hero">
-      <div class="hero-badge">إدارة الجودة الشاملة • المدرسة اليابانية</div>
+      <div class="hero-badge">حلقة بحث • إدارة الجودة الشاملة — المدرسة اليابانية</div>
       <h1>كاورو إيشيكاوا (Kaoru Ishikawa) وفلسفة الجودة الشاملة</h1>
       <p>من التساؤل الواقعي حول جودة الصناعة المحلية والعالمية، إلى أدوات الجودة السبع ومخطط عظمة السمكة وتطبيقاتها المعاصرة.</p>
+      <div class="meta-bar">
+        <div class="meta-chip"><strong>الدكتور المشرف:</strong> د. أحمد سليم</div>
+        <div class="meta-chip"><strong>إعداد وتقديم:</strong> عماد، لؤي أحمد</div>
+      </div>
     </div>
 
     <div class="speaker-header">
-      <span class="speaker-tag">الجزء الأول</span>
+      <span class="speaker-tag">الجزء الأول (عماد)</span>
       <span class="speaker-title">المدخل التفاعلي، نشأة إيشيكاوا، مفهوم CWQC، والربط المحلي</span>
     </div>
 
@@ -821,7 +821,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
           <h2 class="sec-title">4. الخاتمة والربط بالواقع المحلي (نموذج صناعي)</h2>
           <p>نحن كسوريين كيف ممكن نقرّب من هاد المستوى؟ أكيد بالانضباط، والتدريب المستمر، ومراقبة كل خطوة بالتصنيع. وإذا سألنا: هل في نموذج محلي عم يحاول يطبّق مبادئ الجودة والاهتمام بالتفاصيل حتى بدون أتمتة وروبوتات متقدمة؟</p>
           <p>نعم، في تجارب محلية مثل <strong>شركة النسمة لصناعة الحقائب</strong> اللي حاولت تقدم حقائب سفر بمتانة وأسعار منافسة وتبتكر حلول تناسب السوق والظروف الصعبة، بس بنفس الوقت بنشوف إنو نجاح المصنع وإدارته الجيدة لحالهم ما بيكفوا إذا غاب الدعم والحماية العادلة للسوق، مثل دخول بضائع مستوردة أو معفاة من الرسوم بمواسم الذروة مثل موسم الحج، مما يسبب ركوداً وتضرراً للعمال حتى لو كانت الإدارة والمنتج جيدين.</p>
-          <p><strong>لهون بكون خلصت كلامي، وشكراً كتير لحسن استماعكم، ورح يكمل معكم زميلي ليشرح كيف إيشيكاوا حوّل هالفلسفة لأدوات عملية وكيف بقي أثرها لليوم.</strong></p>
+          <p><strong>لهون بكون خلصت كلامي، وشكراً كتير لحسن استماعكم، ورح يكمل معكم زميلي لؤي أحمد ليشرح كيف إيشيكاوا حوّل هالفلسفة لأدوات عملية وكيف بقي أثرها لليوم.</strong></p>
         </div>
         <div class="card-visual">{VIS_LOCAL_CASE}</div>
       </div>
@@ -830,13 +830,13 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     <div class="page-break"></div>
 
     <div class="speaker-header partner">
-      <span class="speaker-tag">الجزء الثاني (الزميل)</span>
+      <span class="speaker-tag">الجزء الثاني (لؤي أحمد)</span>
       <span class="speaker-title">مخطط عظمة السمكة، أدوات الجودة السبع، التكريمات، والأثر الحديث</span>
     </div>
 
     <div class="card partner-sec">
       <h2 class="sec-title">5. مخطط عظمة السمكة / مخطط إيشيكاوا (Fishbone Diagram)</h2>
-      <p>يعطيكم العافية جميعاً، وشكراً لزميلي على هالمدخل الواقعي والواضح. بعد ما شفنا فلسفة كاورو إيشيكاوا (1915–1989) وكيف حوّل الجودة من مجرد فحص للمنتجات النهائية إلى ثقافة شاملة تشارك فيها كل مستويات المؤسسة، خلونا نشوف <strong>الأدوات العملية</strong> اللي ابتكرها لحتى يقدر أي شخص يطبّق هالشي.</p>
+      <p>يعطيكم العافية جميعاً، وشكراً لزميلي عماد على هالمدخل الواقعي والواضح. بعد ما شفنا فلسفة كاورو إيشيكاوا (1915–1989) وكيف حوّل الجودة من مجرد فحص للمنتجات النهائية إلى ثقافة شاملة تشارك فيها كل مستويات المؤسسة، خلونا نشوف <strong>الأدوات العملية</strong> اللي ابتكرها لحتى يقدر أي شخص يطبّق هالشي.</p>
       <p>أبرز أداة ارتبطت باسمه هي <strong>مخطط عظمة السمكة أو مخطط إيشيكاوا (Cause-and-Effect Diagram)</strong>؛ وهي أداة بصرية منظمة لتحليل المشكلات وتحديد أسبابها الجذرية عبر ربط المشكلة بالأساس ووضع الأسباب المحتملة كنظام لتبسيط تحسين الجودة وحل المشكلات بشكل منهجي.</p>
       {VIS_FISHBONE}
       <p><strong>مكوّنات المخطط وخطوات بنائه:</strong> نضع المشكلة بوضوح في <strong>الرأس</strong>، ونرسم خطاً أفقياً يمثل <strong>العمود الفقري</strong>، ثم نرسم <strong>العظام الرئيسية</strong> كفروع مائلة تمثل الفئات الكبرى (الأفراد، الأساليب، الآلات، المواد، القياس، البيئة)، ثم نضيف <strong>العظام الفرعية</strong> عبر العصف الذهني وسؤال <strong>«لماذا؟»</strong> للوصول إلى الجذر الحقيقي.</p>
@@ -895,7 +895,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     </div>
 
     <div class="footer-note">
-      شكراً كثير لوقتكم واستماعكم، وإذا في أي سؤال أو نقاش عند الدكتور أو الشباب نحن جاهزين.
+      شكراً كثير لوقتكم واستماعكم، وإذا في أي سؤال أو نقاش عند د. أحمد سليم أو الشباب نحن جاهزين.
     </div>
   </div>
 </body>
