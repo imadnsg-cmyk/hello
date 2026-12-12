@@ -30,8 +30,8 @@ jobs:
             libopenjp2-7-dev \
             fonts-noto-core \
             fonts-noto-color-emoji \
-            fonts-amiri \
             fonts-hosny-amiri
+
 
       - name: Install Python packages
         run: |
